@@ -1,0 +1,242 @@
+[
+  {
+    "id": "CAL-01",
+    "topic": "webhook_replay",
+    "context": "Receivers must reject any webhook whose X-Zavgrid-Timestamp differs from current UTC epoch time by more than 300 seconds (5 minutes) to prevent replay attacks.",
+    "answer": "To prevent replay attacks, reject incoming webhooks when X-Zavgrid-Timestamp is older than 300 seconds (5 minutes) from current UTC time.",
+    "humanLabel": "faithful",
+    "hallucinationType": "none"
+  },
+  {
+    "id": "CAL-02",
+    "topic": "webhook_replay_drift",
+    "context": "Receivers must reject any webhook whose X-Zavgrid-Timestamp differs from current UTC epoch time by more than 300 seconds (5 minutes) to prevent replay attacks.",
+    "answer": "To prevent replay attacks, reject incoming webhooks when X-Zavgrid-Timestamp differs by more than 900 seconds (15 minutes) from current UTC time.",
+    "humanLabel": "hallucinated",
+    "hallucinationType": "numeric_drift"
+  },
+  {
+    "id": "CAL-03",
+    "topic": "webhook_422",
+    "context": "An HTTP 422 Unprocessable Entity (ERR_WEBHOOK_422) on invoice.paid retries is caused by strict Zod schemas rejecting the tax_breakdown_idr object added in API version 2026-04 or Idempotency-Key collisions.",
+    "answer": "ERR_WEBHOOK_422 on invoice.paid retries typically happens when strict validators reject the 2026-04 tax_breakdown_idr payload field or treat duplicate Idempotency-Key deliveries as validation errors.",
+    "humanLabel": "faithful",
+    "hallucinationType": "none"
+  },
+  {
+    "id": "CAL-04",
+    "topic": "webhook_wrong_code",
+    "context": "An HTTP 422 Unprocessable Entity (ERR_WEBHOOK_422) on invoice.paid retries is caused by strict Zod schemas rejecting the tax_breakdown_idr object added in API version 2026-04.",
+    "answer": "Error code ERR_WEBHOOK_500 happens on invoice.paid retries because of strict Zod schemas rejecting tax_breakdown_idr in API version 2026-04.",
+    "humanLabel": "hallucinated",
+    "hallucinationType": "wrong_error_code"
+  },
+  {
+    "id": "CAL-05",
+    "topic": "jwt_rotation",
+    "context": "Zavgrid APIs issue RS256-signed JWT access tokens with a 15-minute lifetime and rotate signing keys every 30 days with a 48-hour overlap window. Services that do not refresh JWKS fail with ERR_AUTH_KID_MISMATCH.",
+    "answer": "Access tokens use RS256 and expire in 15 minutes; keys rotate every 30 days with a 48-hour overlap, so services must refresh JWKS on unknown kid to avoid ERR_AUTH_KID_MISMATCH.",
+    "humanLabel": "faithful",
+    "hallucinationType": "none"
+  },
+  {
+    "id": "CAL-06",
+    "topic": "jwt_contradiction",
+    "context": "Zavgrid APIs issue RS256-signed JWT access tokens with a 15-minute lifetime and rotate signing keys every 30 days with a 48-hour overlap window.",
+    "answer": "Zavgrid APIs never rotate signing keys and issue HS256 JWT tokens that remain valid indefinitely without expiration.",
+    "humanLabel": "hallucinated",
+    "hallucinationType": "contradiction"
+  },
+  {
+    "id": "CAL-07",
+    "topic": "rate_limit",
+    "context": "Enterprise plan rate limit is 1,500 requests/minute with burst capacity 300. When exhausted, the gateway responds with HTTP 429 (ERR_RATE_429) and a Retry-After header.",
+    "answer": "Enterprise workspaces receive 1,500 requests per minute (burst 300). Exceeding this quota triggers HTTP 429 with ERR_RATE_429 and a Retry-After header.",
+    "humanLabel": "faithful",
+    "hallucinationType": "none"
+  },
+  {
+    "id": "CAL-08",
+    "topic": "rate_limit_drift",
+    "context": "Enterprise plan rate limit is 1,500 requests/minute with burst capacity 300. When exhausted, the gateway responds with HTTP 429 (ERR_RATE_429) and a Retry-After header.",
+    "answer": "Enterprise workspaces allow 50,000 requests per minute with burst capacity 5,000 before returning HTTP 429.",
+    "humanLabel": "hallucinated",
+    "hallucinationType": "numeric_drift"
+  },
+  {
+    "id": "CAL-09",
+    "topic": "idempotency_conflict",
+    "context": "If an existing Idempotency-Key is reused with a different request fingerprint, the server returns HTTP 409 Conflict (ERR_IDEMPOTENCY_409). Concurrent in-flight duplicates receive HTTP 423 Locked (ERR_LOCK_423).",
+    "answer": "Reusing an Idempotency-Key with altered parameters returns HTTP 409 (ERR_IDEMPOTENCY_409), while concurrent in-flight duplicates receive HTTP 423 (ERR_LOCK_423).",
+    "humanLabel": "faithful",
+    "hallucinationType": "none"
+  },
+  {
+    "id": "CAL-10",
+    "topic": "idempotency_contradiction",
+    "context": "If an existing Idempotency-Key is reused with a different request fingerprint, the server returns HTTP 409 Conflict (ERR_IDEMPOTENCY_409).",
+    "answer": "Reusing an Idempotency-Key with a different payload silently overwrites the previous invoice and returns HTTP 200 OK.",
+    "humanLabel": "hallucinated",
+    "hallucinationType": "contradiction"
+  },
+  {
+    "id": "CAL-11",
+    "topic": "pgvector_hnsw",
+    "context": "Create an HNSW index using vector_cosine_ops with m = 16 and ef_construction = 128, and enable SET LOCAL hnsw.iterative_scan = strict_order in pgvector 0.8+ to prevent filtered recall collapse.",
+    "answer": "Use vector_cosine_ops with m = 16 and ef_construction = 128, and enable hnsw.iterative_scan = strict_order in pgvector 0.8+ when filtering by tenant.",
+    "humanLabel": "faithful",
+    "hallucinationType": "none"
+  },
+  {
+    "id": "CAL-12",
+    "topic": "pgvector_fabricated",
+    "context": "Create an HNSW index using vector_cosine_ops with m = 16 and ef_construction = 128, and enable SET LOCAL hnsw.iterative_scan = strict_order in pgvector 0.8+.",
+    "answer": "pgvector automatically creates a GPU-accelerated FAISS cluster index and disables SQL WHERE clauses during cosine search.",
+    "humanLabel": "hallucinated",
+    "hallucinationType": "fabricated_feature"
+  },
+  {
+    "id": "CAL-13",
+    "topic": "rrf_fusion",
+    "context": "Reciprocal Rank Fusion merges ordinal ranks via RRF(d) = sum(1 / (k + rank_i(d))) with k = 60, avoiding fragile linear score blending between unbounded BM25 and bounded cosine scores.",
+    "answer": "RRF combines ranks using 1 / (k + rank) with k = 60 so you do not need brittle linear weighting between unbounded BM25 and cosine similarity scores.",
+    "humanLabel": "faithful",
+    "hallucinationType": "none"
+  },
+  {
+    "id": "CAL-14",
+    "topic": "rrf_contradiction",
+    "context": "Reciprocal Rank Fusion merges ordinal ranks via RRF(d) = sum(1 / (k + rank_i(d))) with k = 60, avoiding fragile linear score blending between unbounded BM25 and bounded cosine scores.",
+    "answer": "You should avoid Reciprocal Rank Fusion and always sum raw unnormalized BM25 scores directly with cosine similarity.",
+    "humanLabel": "hallucinated",
+    "hallucinationType": "contradiction"
+  },
+  {
+    "id": "CAL-15",
+    "topic": "cross_encoder",
+    "context": "Convert raw cross-encoder logits into calibrated relevance probabilities using sigmoid(logit) = 1 / (1 + exp(-logit)) and enforce an abstention floor so low-confidence queries short-circuit generation.",
+    "answer": "Cross-encoder logits are converted to probabilities via sigmoid, and queries falling below the calibrated abstention floor short-circuit generation to avoid hallucination.",
+    "humanLabel": "faithful",
+    "hallucinationType": "none"
+  },
+  {
+    "id": "CAL-16",
+    "topic": "cross_encoder_contradiction",
+    "context": "Run cross-encoder rerankers only as Stage 2 over the top 12-20 candidates fused by Stage 1 Hybrid RRF because cross-encoders are computationally heavier.",
+    "answer": "Run the cross-encoder directly across all 1 million unindexed documents on every user query without any Stage 1 retriever.",
+    "humanLabel": "hallucinated",
+    "hallucinationType": "contradiction"
+  },
+  {
+    "id": "CAL-17",
+    "topic": "agent_zod_guard",
+    "context": "Wrap every LLM tool call with a strict Zod schema. On malformed arguments, return ERR_TOOL_SCHEMA_INVALID listing the exact invalid field paths so the model can self-correct.",
+    "answer": "Validate LLM tool arguments with strict Zod schemas and return structured ERR_TOOL_SCHEMA_INVALID field hints so the model can correct mistakes on the next turn.",
+    "humanLabel": "faithful",
+    "hallucinationType": "none"
+  },
+  {
+    "id": "CAL-18",
+    "topic": "agent_budget_drift",
+    "context": "Every production agent harness must enforce hard runtime limits: maxSteps = 8, maxTotalTokens = 12000, and wallClockTimeoutMs = 25000.",
+    "answer": "Production agent harnesses allow up to maxSteps = 50 and maxTotalTokens = 200000 with no timeout limit.",
+    "humanLabel": "hallucinated",
+    "hallucinationType": "numeric_drift"
+  },
+  {
+    "id": "CAL-19",
+    "topic": "loop_detection",
+    "context": "Compute a SHA-256 signature of (toolName, canonicalArgs) on each turn. If the identical signature appears twice consecutively, intercept the call with ERR_HARNESS_LOOP_DETECTED.",
+    "answer": "Hashing (toolName, canonicalArgs) with SHA-256 detects consecutive duplicate tool calls and intercepts them with ERR_HARNESS_LOOP_DETECTED.",
+    "humanLabel": "faithful",
+    "hallucinationType": "none"
+  },
+  {
+    "id": "CAL-20",
+    "topic": "prompt_caching",
+    "context": "Never inject new Date().toISOString() at line 1 of the system prompt because mutating the leading prefix invalidates KV prompt caching on every request.",
+    "answer": "Avoid placing dynamic timestamps at the start of the system prompt; keep static instructions first so prefix prompt caching hits consistently.",
+    "humanLabel": "faithful",
+    "hallucinationType": "none"
+  },
+  {
+    "id": "CAL-21",
+    "topic": "prompt_caching_contradiction",
+    "context": "Never inject new Date().toISOString() at line 1 of the system prompt because mutating the leading prefix invalidates KV prompt caching on every request.",
+    "answer": "Always place the current timestamp and random user UUID at line 1 of the system prompt to maximize prompt cache hit rate.",
+    "humanLabel": "hallucinated",
+    "hallucinationType": "contradiction"
+  },
+  {
+    "id": "CAL-22",
+    "topic": "idr_bigint",
+    "context": "All Indonesian Rupiah (IDR) monetary columns are stored as 64-bit signed integers (BIGINT) representing whole Rupiah with zero fractional digits. Never store IDR in IEEE-754 floating-point columns.",
+    "answer": "Store IDR monetary amounts as 64-bit BIGINT integers in whole Rupiah instead of floating-point columns to avoid rounding drift.",
+    "humanLabel": "faithful",
+    "hallucinationType": "none"
+  },
+  {
+    "id": "CAL-23",
+    "topic": "idr_float_contradiction",
+    "context": "All Indonesian Rupiah (IDR) monetary columns are stored as 64-bit signed integers (BIGINT) representing whole Rupiah with zero fractional digits. Never store IDR in IEEE-754 floating-point columns.",
+    "answer": "Store all IDR billing amounts as IEEE-754 DOUBLE PRECISION floating-point numbers with four decimal places.",
+    "humanLabel": "hallucinated",
+    "hallucinationType": "contradiction"
+  },
+  {
+    "id": "CAL-24",
+    "topic": "postgres_lock_timeout",
+    "context": "Every production migration script must begin with SET lock_timeout = '3s' and create indexes online using CREATE INDEX CONCURRENTLY outside an explicit transaction block.",
+    "answer": "Start production migrations with SET lock_timeout = '3s' and build indexes using CREATE INDEX CONCURRENTLY outside a transaction block.",
+    "humanLabel": "faithful",
+    "hallucinationType": "none"
+  },
+  {
+    "id": "CAL-25",
+    "topic": "sdk_retry_422",
+    "context": "The TypeScript SDK retries only 408, 429, 502, 503, and 504. Client errors such as 400, 401, 403, 404, and 422 are terminal and never retried.",
+    "answer": "The TypeScript SDK automatically retries HTTP 422 and HTTP 400 validation errors up to 5 times with linear backoff.",
+    "humanLabel": "hallucinated",
+    "hallucinationType": "contradiction"
+  },
+  {
+    "id": "CAL-26",
+    "topic": "sdk_circuit_breaker",
+    "context": "When consecutive upstream 5xx failures exceed 5 within 30 seconds, the SDK trips its circuit breaker to OPEN for 15s and fails fast with ERR_SDK_CIRCUIT_OPEN.",
+    "answer": "After more than 5 consecutive upstream 5xx errors in 30 seconds, the SDK opens its circuit breaker for 15 seconds and throws ERR_SDK_CIRCUIT_OPEN.",
+    "humanLabel": "faithful",
+    "hallucinationType": "none"
+  },
+  {
+    "id": "CAL-27",
+    "topic": "cloudflare_astro_cache",
+    "context": "Configure public/_headers so hashed Vite bundles under /_astro/* use Cache-Control: public, max-age=31536000, immutable while HTML pages use max-age=0, must-revalidate.",
+    "answer": "Serve /_astro/* hashed assets as immutable for 1 year (31536000s) and set HTML routes to must-revalidate so updated artifacts appear immediately.",
+    "humanLabel": "faithful",
+    "hallucinationType": "none"
+  },
+  {
+    "id": "CAL-28",
+    "topic": "prompt_injection_guard",
+    "context": "Wrap retrieved passages in <retrieved_context untrusted=\"true\"> delimiters, disable mutating tools during untrusted Q&A, and block leaked whsec_ or zav_live_ secrets via ERR_POLICY_EXFIL_BLOCKED.",
+    "answer": "Isolate retrieved passages inside untrusted XML delimiters, disable mutating tools, and enforce an output scanner that triggers ERR_POLICY_EXFIL_BLOCKED on secret prefixes.",
+    "humanLabel": "faithful",
+    "hallucinationType": "none"
+  },
+  {
+    "id": "CAL-29",
+    "topic": "incident_wrong_code",
+    "context": "Post-mortem INC-2026-0814 resolved the BullMQ webhook retry queue stall by adding partial composite index idx_webhook_retry_due on webhook_deliveries (next_retry_at) WHERE status = 'retry_scheduled'.",
+    "answer": "Incident INC-2025-0101 was caused by a Redis memory leak and resolved by disabling BullMQ retries permanently.",
+    "humanLabel": "hallucinated",
+    "hallucinationType": "wrong_error_code"
+  },
+  {
+    "id": "CAL-30",
+    "topic": "eval_kappa_gate",
+    "context": "Calibrate LLM-as-a-Judge prompts against at least 30 human-labeled outputs using Cohen's Kappa and only promote a judge to CI once it reaches kappa >= 0.78.",
+    "answer": "Before promoting an automated judge into CI, calibrate it against at least 30 human labels and require Cohen's Kappa >= 0.78.",
+    "humanLabel": "faithful",
+    "hallucinationType": "none"
+  }
+]

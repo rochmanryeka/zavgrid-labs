@@ -1,0 +1,56 @@
+---
+/**
+ * Flat architectural Grid Modular 3x3 header backdrop for inner pages.
+ * Zero drop shadows, zero glassmorphism — pure orthogonal blocks and Cobalt trace.
+ */
+---
+
+<div
+  aria-hidden="true"
+  class="pointer-events-none absolute inset-0 overflow-hidden select-none bg-[#F6F8FA]"
+>
+  <div class="absolute inset-0 zav-grid-bg opacity-80" />
+
+  <svg
+    viewBox="0 0 1200 260"
+    fill="none"
+    preserveAspectRatio="xMaxYMid slice"
+    class="absolute inset-0 h-full w-full"
+  >
+    <path
+      d="M 0 212 L 690 212 L 748 154 L 1200 154"
+      stroke="#E2E7EE"
+      stroke-width="1.5"
+    />
+    <path
+      d="M 0 212 L 690 212 L 748 154 L 1200 154"
+      stroke="#007F99"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-dasharray="42 1280"
+      class="zav-trace-flow"
+    />
+
+    <!-- Right-flank Grid Modular 3x3 Z cluster -->
+    <g transform="translate(950, 38)" class="hidden sm:block">
+      <line x1="34" y1="34" x2="146" y2="34" stroke="#DCE3EC" stroke-width="8" stroke-linecap="round" />
+      <line x1="34" y1="146" x2="146" y2="146" stroke="#DCE3EC" stroke-width="8" stroke-linecap="round" />
+      <line x1="34" y1="146" x2="90" y2="90" stroke="#DCE3EC" stroke-width="8" stroke-linecap="round" />
+      <line x1="90" y1="90" x2="146" y2="34" stroke="#007F99" stroke-opacity="0.32" stroke-width="8" stroke-linecap="round" />
+
+      <rect x="14" y="14" width="40" height="40" rx="8" fill="#FFFFFF" stroke="#E2E7EE" stroke-width="1.5" />
+      <rect x="70" y="14" width="40" height="40" rx="8" fill="#FFFFFF" stroke="#E2E7EE" stroke-width="1.5" />
+      <rect x="14" y="126" width="40" height="40" rx="8" fill="#FFFFFF" stroke="#E2E7EE" stroke-width="1.5" />
+      <rect x="70" y="126" width="40" height="40" rx="8" fill="#FFFFFF" stroke="#E2E7EE" stroke-width="1.5" />
+      <rect x="126" y="126" width="40" height="40" rx="8" fill="#FFFFFF" stroke="#E2E7EE" stroke-width="1.5" />
+
+      <rect x="70" y="70" width="40" height="40" rx="8" fill="#E6F5F8" stroke="#007F99" stroke-width="1.5" />
+      <rect x="126" y="14" width="40" height="40" rx="8" fill="#007F99" />
+    </g>
+  </svg>
+
+  <div
+    class="absolute inset-y-0 left-0 w-full sm:w-[74%]"
+    style="background: linear-gradient(90deg, rgba(246, 248, 250, 0.94) 0%, rgba(246, 248, 250, 0.78) 65%, rgba(246, 248, 250, 0) 100%);"
+  />
+</div>

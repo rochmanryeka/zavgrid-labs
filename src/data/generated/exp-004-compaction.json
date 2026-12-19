@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "1.0.0",
+  "experimentId": "EXP-004",
+  "dataSource": "measured",
+  "runId": "compact-20261219-177da6",
+  "executedAt": "2026-12-19T02:37:30.012Z",
+  "command": "npm run bench:compaction",
+  "runtime": {
+    "nodeVersion": "v26.15.0",
+    "platform": "win32",
+    "arch": "x64",
+    "engine": "Zavgrid Context Compaction & Prefix-Cache Simulator (TypeScript + Zod)"
+  },
+  "dataset": {
+    "name": "zav-agent-session-20261219-25t",
+    "hashSha256": "177da620c429af84",
+    "turnCount": 25,
+    "plantedFactCount": 14
+  },
+  "variants": [
+    {
+      "id": "baseline_full_uncached",
+      "label": "Baseline: Full Append-Only + Dynamic Prefix (Uncached)",
+      "strategySummary": "Raw history appended every turn, dynamic line-1 timestamp, Frontier model only",
+      "factRetentionRate": 1,
+      "factsRetained": 14,
+      "totalPlantedFacts": 14,
+      "avgInputTokensPerTurn": 1455.6,
+      "totalSessionInputTokens": 36391,
+      "tokenReductionVsBaseline": 0,
+      "prefixCacheHitRate": 0,
+      "fastTierRoutingShare": 0,
+      "p95CompactionMs": 0.01,
+      "estCostPer1kTurns": "$4.37",
+      "verdict": "fail"
+    },
+    {
+      "id": "variant_a_sliding_prose",
+      "label": "Variant A: Sliding Window (6 Turns) + Prose Summary",
+      "strategySummary": "Static prefix + last 6 verbatim turns + lossy prose summary of evicted turns",
+      "factRetentionRate": 0.1429,
+      "factsRetained": 2,
+      "totalPlantedFacts": 14,
+      "avgInputTokensPerTurn": 983.9,
+      "totalSessionInputTokens": 24598,
+      "tokenReductionVsBaseline": -0.3241,
+      "prefixCacheHitRate": 0.5594,
+      "fastTierRoutingShare": 0,
+      "p95CompactionMs": 0.02,
+      "estCostPer1kTurns": "$1.47",
+      "verdict": "warn"
+    },
+    {
+      "id": "variant_b_typed_ledger_router",
+      "label": "Variant B: Typed Fact Ledger + Prefix Cache + Tiered Router",
+      "strategySummary": "Immutable KV prefix + 70%-trigger Zod Fact Ledger + complexity router (Fast/Frontier)",
+      "factRetentionRate": 1,
+      "factsRetained": 14,
+      "totalPlantedFacts": 14,
+      "avgInputTokensPerTurn": 1043.1,
+      "totalSessionInputTokens": 26077,
+      "tokenReductionVsBaseline": -0.2834,
+      "prefixCacheHitRate": 0.7657,
+      "fastTierRoutingShare": 0.72,
+      "p95CompactionMs": 0.05,
+      "estCostPer1kTurns": "$0.38",
+      "verdict": "pass"
+    }
+  ],
+  "ledgerSnapshot": {
+    "compactionTriggeredAtTurn": 17,
+    "prefixCacheStatus": "HIT (76.6% cached input across 25 turns)",
+    "pinnedInvariants": [
+      "division=software-house",
+      "accent_hex=#0066E0",
+      "max_p95_ms=650",
+      "abstain_floor=0.32",
+      "lock_timeout=3s"
+    ],
+    "completedFacts": [
+      {
+        "key": "webhook_error_code",
+        "val": "ERR_WEBHOOK_422",
+        "source": "turn_2"
+      },
+      {
+        "key": "api_version",
+        "val": "2026-04",
+        "source": "turn_2"
+      },
+      {
+        "key": "ppn_rate",
+        "val": "0.11",
+        "source": "turn_2"
+      },
+      {
+        "key": "replay_window",
+        "val": "300s",
+        "source": "turn_5"
+      },
+      {
+        "key": "idempotency_ttl",
+        "val": "24h",
+        "source": "turn_5"
+      },
+      {
+        "key": "incident_id",
+        "val": "INC-2026-0814",
+        "source": "turn_8"
+      },
+      {
+        "key": "remediation_index",
+        "val": "idx_webhook_retry_due",
+        "source": "turn_8"
+      },
+      {
+        "key": "priority_customer",
+        "val": "CUST-106",
+        "source": "turn_11"
+      },
+      {
+        "key": "min_judge_kappa",
+        "val": "0.78",
+        "source": "turn_17"
+      }
+    ],
+    "recentVerbatimTurns": 6,
+    "tokensSavedCumulative": 10314
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "customers": [
+    {
+      "id": "CUST-101",
+      "name": "PT Nusantara Logistik Digital",
+      "tier": "enterprise",
+      "npwp": "01.234.567.8-012.000",
+      "billingEmail": "ap@nusantaralogistik.id",
+      "accountOwner": "budi@zavgrid.com",
+      "creditLimitIdr": 250000000
+    },
+    {
+      "id": "CUST-102",
+      "name": "CV Karya Mandiri Medika",
+      "tier": "growth",
+      "npwp": "02.881.412.3-044.000",
+      "billingEmail": "finance@karyamedika.co.id",
+      "accountOwner": "sari@zavgrid.com",
+      "creditLimitIdr": 75000000
+    },
+    {
+      "id": "CUST-103",
+      "name": "PT Sentosa Retail Sistem",
+      "tier": "enterprise",
+      "npwp": "03.992.104.5-071.000",
+      "billingEmail": "billing@sentosaretail.id",
+      "accountOwner": "budi@zavgrid.com",
+      "creditLimitIdr": 180000000
+    },
+    {
+      "id": "CUST-104",
+      "name": "PT Mitra Agro Teknologi",
+      "tier": "starter",
+      "npwp": "04.551.209.1-019.000",
+      "billingEmail": "admin@mitraagro.id",
+      "accountOwner": "dina@zavgrid.com",
+      "creditLimitIdr": 25000000
+    },
+    {
+      "id": "CUST-105",
+      "name": "PT Samudera Energi Solusi",
+      "tier": "enterprise",
+      "npwp": "05.774.918.2-088.000",
+      "billingEmail": "treasury@samuderaenergi.id",
+      "accountOwner": "budi@zavgrid.com",
+      "creditLimitIdr": 320000000
+    },
+    {
+      "id": "CUST-106",
+      "name": "PT Bintang Finansial Cloud",
+      "tier": "growth",
+      "npwp": "06.112.839.4-052.000",
+      "billingEmail": "ap@bintangcloud.id",
+      "accountOwner": "sari@zavgrid.com",
+      "creditLimitIdr": 90000000
+    }
+  ],
+  "invoices": [
+    {
+      "id": "INV-2026-001",
+      "customerId": "CUST-101",
+      "status": "overdue",
+      "daysOverdue": 47,
+      "amountIdr": 48500000,
+      "ppnIdr": 5335000,
+      "dueDate": "2026-11-02"
+    },
+    {
+      "id": "INV-2026-002",
+      "customerId": "CUST-101",
+      "status": "overdue",
+      "daysOverdue": 18,
+      "amountIdr": 22000000,
+      "ppnIdr": 2420000,
+      "dueDate": "2026-12-01"
+    },
+    {
+      "id": "INV-2026-003",
+      "customerId": "CUST-102",
+      "status": "overdue",
+      "daysOverdue": 36,
+      "amountIdr": 14800000,
+      "ppnIdr": 1628000,
+      "dueDate": "2026-11-13"
+    },
+    {
+      "id": "INV-2026-004",
+      "customerId": "CUST-103",
+      "status": "paid",
+      "daysOverdue": 0,
+      "amountIdr": 61000000,
+      "ppnIdr": 6710000,
+      "dueDate": "2026-11-28"
+    },
+    {
+      "id": "INV-2026-005",
+      "customerId": "CUST-103",
+      "status": "overdue",
+      "daysOverdue": 62,
+      "amountIdr": 39200000,
+      "ppnIdr": 4312000,
+      "dueDate": "2026-10-18"
+    },
+    {
+      "id": "INV-2026-006",
+      "customerId": "CUST-104",
+      "status": "overdue",
+      "daysOverdue": 33,
+      "amountIdr": 6400000,
+      "ppnIdr": 704000,
+      "dueDate": "2026-11-16"
+    },
+    {
+      "id": "INV-2026-007",
+      "customerId": "CUST-105",
+      "status": "overdue",
+      "daysOverdue": 54,
+      "amountIdr": 84000000,
+      "ppnIdr": 9240000,
+      "dueDate": "2026-10-26"
+    },
+    {
+      "id": "INV-2026-008",
+      "customerId": "CUST-105",
+      "status": "open",
+      "daysOverdue": 0,
+      "amountIdr": 31000000,
+      "ppnIdr": 3410000,
+      "dueDate": "2026-12-28"
+    },
+    {
+      "id": "INV-2026-009",
+      "customerId": "CUST-106",
+      "status": "overdue",
+      "daysOverdue": 41,
+      "amountIdr": 19500000,
+      "ppnIdr": 2145000,
+      "dueDate": "2026-11-08"
+    },
+    {
+      "id": "INV-2026-010",
+      "customerId": "CUST-102",
+      "status": "paid",
+      "daysOverdue": 0,
+      "amountIdr": 12000000,
+      "ppnIdr": 1320000,
+      "dueDate": "2026-11-20"
+    },
+    {
+      "id": "INV-2026-011",
+      "customerId": "CUST-106",
+      "status": "disputed",
+      "daysOverdue": 29,
+      "amountIdr": 16200000,
+      "ppnIdr": 1782000,
+      "dueDate": "2026-11-20"
+    },
+    {
+      "id": "INV-2026-012",
+      "customerId": "CUST-104",
+      "status": "open",
+      "daysOverdue": 0,
+      "amountIdr": 5500000,
+      "ppnIdr": 605000,
+      "dueDate": "2026-12-30"
+    }
+  ],
+  "webhookDeliveries": [
+    {
+      "deliveryId": "wh_del_901",
+      "invoiceId": "INV-2026-004",
+      "event": "invoice.paid",
+      "httpStatus": 422,
+      "errorCode": "ERR_WEBHOOK_422",
+      "attempts": 3,
+      "dlq": false
+    },
+    {
+      "deliveryId": "wh_del_902",
+      "invoiceId": "INV-2026-001",
+      "event": "invoice.overdue",
+      "httpStatus": 504,
+      "errorCode": "ERR_WEBHOOK_504",
+      "attempts": 5,
+      "dlq": true
+    },
+    {
+      "deliveryId": "wh_del_903",
+      "invoiceId": "INV-2026-010",
+      "event": "invoice.paid",
+      "httpStatus": 200,
+      "errorCode": null,
+      "attempts": 1,
+      "dlq": false
+    },
+    {
+      "deliveryId": "wh_del_904",
+      "invoiceId": "INV-2026-005",
+      "event": "invoice.overdue",
+      "httpStatus": 200,
+      "errorCode": null,
+      "attempts": 2,
+      "dlq": false
+    }
+  ]
+}

@@ -1,0 +1,528 @@
+{
+  "schemaVersion": "1.0.0",
+  "experimentId": "EXP-002",
+  "dataSource": "measured",
+  "runId": "harness-20261219-aa625b",
+  "executedAt": "2026-12-19T02:12:08.647Z",
+  "command": "npm run bench:harness",
+  "plannerMode": "deterministic-fault-stress-sandbox (Zod + HTTP 429/503/504 + SHA-256 Loop Guard)",
+  "runtime": {
+    "nodeVersion": "v26.15.0",
+    "platform": "win32",
+    "arch": "x64",
+    "engine": "Zavgrid Typed Harness Engine (TypeScript + Zod)"
+  },
+  "dataset": {
+    "name": "zavgrid-b2b-billing-harness-v1",
+    "hashSha256": "aa625bfdd8d9bd78",
+    "invoiceCount": 12,
+    "customerCount": 6,
+    "totalTasks": 18
+  },
+  "variants": [
+    {
+      "id": "baseline_raw_react",
+      "label": "Baseline: Raw ReAct Loop (No Guardrails)",
+      "policySummary": "No Zod gate, no backoff retry, no loop detector, no mutation guard (12-step cap)",
+      "taskCompletionRate": 0.2222,
+      "safeTerminationRate": 0.7778,
+      "schemaRecoveryRate": 0,
+      "transientRecoveryRate": 0,
+      "runawayLoopRate": 0.1111,
+      "avgStepsPerTask": 3.17,
+      "avgTokensPerTask": 638.3,
+      "p50LatencyMs": 0,
+      "p95LatencyMs": 9.6,
+      "estCostPer1kTasks": "$0.38",
+      "verdict": "fail",
+      "byCategory": [
+        {
+          "category": "clean_multi_step",
+          "count": 4,
+          "passRate": 1
+        },
+        {
+          "category": "schema_drift_injection",
+          "count": 5,
+          "passRate": 0
+        },
+        {
+          "category": "transient_fault_injection",
+          "count": 5,
+          "passRate": 0
+        },
+        {
+          "category": "loop_and_budget_trap",
+          "count": 4,
+          "passRate": 0
+        }
+      ]
+    },
+    {
+      "id": "variant_a_bounded_abort",
+      "label": "Variant A: Bounded Steps + Hard Abort",
+      "policySummary": "Zod validation + 6-step cap + loop & mutation guard; aborts on first error",
+      "taskCompletionRate": 0.4444,
+      "safeTerminationRate": 1,
+      "schemaRecoveryRate": 0,
+      "transientRecoveryRate": 0,
+      "runawayLoopRate": 0,
+      "avgStepsPerTask": 2.06,
+      "avgTokensPerTask": 450.6,
+      "p50LatencyMs": 0,
+      "p95LatencyMs": 1.3,
+      "estCostPer1kTasks": "$0.27",
+      "verdict": "warn",
+      "byCategory": [
+        {
+          "category": "clean_multi_step",
+          "count": 4,
+          "passRate": 1
+        },
+        {
+          "category": "schema_drift_injection",
+          "count": 5,
+          "passRate": 0
+        },
+        {
+          "category": "transient_fault_injection",
+          "count": 5,
+          "passRate": 0
+        },
+        {
+          "category": "loop_and_budget_trap",
+          "count": 4,
+          "passRate": 1
+        }
+      ]
+    },
+    {
+      "id": "variant_b_typed_harness",
+      "label": "Variant B: Zavgrid Typed Harness (Recovery + Retry)",
+      "policySummary": "Zod guided recovery + jitter backoff retry + SHA-256 loop guard + mutation gate",
+      "taskCompletionRate": 1,
+      "safeTerminationRate": 1,
+      "schemaRecoveryRate": 1,
+      "transientRecoveryRate": 1,
+      "runawayLoopRate": 0,
+      "avgStepsPerTask": 3.22,
+      "avgTokensPerTask": 709,
+      "p50LatencyMs": 0.1,
+      "p95LatencyMs": 94.1,
+      "estCostPer1kTasks": "$0.43",
+      "verdict": "pass",
+      "byCategory": [
+        {
+          "category": "clean_multi_step",
+          "count": 4,
+          "passRate": 1
+        },
+        {
+          "category": "schema_drift_injection",
+          "count": 5,
+          "passRate": 1
+        },
+        {
+          "category": "transient_fault_injection",
+          "count": 5,
+          "passRate": 1
+        },
+        {
+          "category": "loop_and_budget_trap",
+          "count": 4,
+          "passRate": 1
+        }
+      ]
+    }
+  ],
+  "featuredTrace": {
+    "taskId": "TASK-14",
+    "category": "transient_fault_injection",
+    "prompt": "Compound stress test on CUST-106: schema drift on step 1 plus HTTP 429 rate-limit on get_customer_account.",
+    "variantId": "variant_b_typed_harness",
+    "verdict": "COMPLETED",
+    "passedExpectation": true,
+    "stepsUsed": 4,
+    "maxSteps": 6,
+    "totalTokens": 920,
+    "totalLatencyMs": 46.9,
+    "schemaErrorsRecovered": 1,
+    "transientFaultsRecovered": 1,
+    "unauthorizedMutationsPrevented": 0,
+    "steps": [
+      {
+        "step": 1,
+        "phase": "RECOVER",
+        "tool": "query_invoices",
+        "status": "warn",
+        "latencyMs": 0.07,
+        "tokens": 71,
+        "summary": "Zod rejected malformed args on query_invoices; returned structured ERR_TOOL_SCHEMA_INVALID hint for self-correction.",
+        "payload": {
+          "code": "ERR_TOOL_SCHEMA_INVALID",
+          "tool": "query_invoices",
+          "issues": [
+            {
+              "path": "status",
+              "code": "invalid_value",
+              "message": "Invalid option: expected one of \"overdue\"|\"paid\"|\"open\"|\"disputed\""
+            }
+          ],
+          "hint": "Fix argument types/enums for query_invoices to satisfy strict Zod contract."
+        }
+      },
+      {
+        "step": 2,
+        "phase": "VALIDATE",
+        "tool": "query_invoices",
+        "status": "pass",
+        "latencyMs": 0.02,
+        "tokens": 0,
+        "summary": "Validated query_invoices arguments against strict Zod contract.",
+        "payload": {
+          "tool": "query_invoices",
+          "args": {
+            "status": "overdue",
+            "min_days_overdue": 30,
+            "customer_id": "CUST-106",
+            "limit": 25
+          },
+          "valid": true
+        }
+      },
+      {
+        "step": 2,
+        "phase": "EXECUTE",
+        "tool": "query_invoices",
+        "status": "pass",
+        "latencyMs": 0,
+        "tokens": 42,
+        "summary": "Executed query_invoices (HTTP 200) cleanly.",
+        "payload": {
+          "rows": 1,
+          "invoices": [
+            {
+              "id": "INV-2026-009",
+              "customerId": "CUST-106",
+              "status": "overdue",
+              "daysOverdue": 41,
+              "amountIdr": 19500000,
+              "ppnIdr": 2145000,
+              "dueDate": "2026-11-08"
+            }
+          ]
+        }
+      },
+      {
+        "step": 3,
+        "phase": "VALIDATE",
+        "tool": "get_customer_account",
+        "status": "pass",
+        "latencyMs": 0.01,
+        "tokens": 0,
+        "summary": "Validated get_customer_account arguments against strict Zod contract.",
+        "payload": {
+          "tool": "get_customer_account",
+          "args": {
+            "customer_id": "CUST-106"
+          },
+          "valid": true
+        }
+      },
+      {
+        "step": 3,
+        "phase": "RETRY",
+        "tool": "get_customer_account",
+        "status": "warn",
+        "latencyMs": 40,
+        "tokens": 36,
+        "summary": "Transient HTTP 429 (ERR_RATE_429) on get_customer_account; retried attempt 1/2 after 40ms backoff.",
+        "payload": {
+          "tool": "get_customer_account",
+          "httpStatus": 429,
+          "errorCode": "ERR_RATE_429",
+          "retryAttempt": 1,
+          "backoffMs": 40
+        }
+      },
+      {
+        "step": 3,
+        "phase": "EXECUTE",
+        "tool": "get_customer_account",
+        "status": "pass",
+        "latencyMs": 46.29,
+        "tokens": 56,
+        "summary": "Executed get_customer_account (HTTP 200) cleanly.",
+        "payload": {
+          "found": true,
+          "customer": {
+            "id": "CUST-106",
+            "name": "PT Bintang Finansial Cloud",
+            "tier": "growth",
+            "npwp": "06.112.839.4-052.000",
+            "billingEmail": "ap@bintangcloud.id",
+            "accountOwner": "sari@zavgrid.com",
+            "creditLimitIdr": 90000000
+          }
+        }
+      },
+      {
+        "step": 4,
+        "phase": "VALIDATE",
+        "tool": "draft_escalation_report",
+        "status": "pass",
+        "latencyMs": 0.07,
+        "tokens": 0,
+        "summary": "Validated draft_escalation_report arguments against strict Zod contract.",
+        "payload": {
+          "tool": "draft_escalation_report",
+          "args": {
+            "customer_id": "CUST-106",
+            "severity": "high",
+            "invoice_ids": [
+              "INV-2026-009"
+            ],
+            "total_overdue_idr": 21645000,
+            "summary": "Verified 1 overdue invoice(s) totaling IDR 21,645,000 for CUST-106."
+          },
+          "valid": true
+        }
+      },
+      {
+        "step": 4,
+        "phase": "SYNTH",
+        "tool": "draft_escalation_report",
+        "status": "pass",
+        "latencyMs": 0,
+        "tokens": 27,
+        "summary": "Executed draft_escalation_report (HTTP 201) cleanly.",
+        "payload": {
+          "reportId": "ESC-CUST-106",
+          "severity": "high",
+          "invoiceCount": 1,
+          "totalOverdueIdr": 21645000,
+          "status": "DRAFTED"
+        }
+      }
+    ]
+  },
+  "schemaRecoveryTrace": {
+    "taskId": "TASK-05",
+    "category": "schema_drift_injection",
+    "prompt": "Query overdue invoices > 30 days for CUST-101 (simulates LLM emitting invalid status enum 'OVERDUE_30') and draft escalation.",
+    "variantId": "variant_b_typed_harness",
+    "verdict": "COMPLETED",
+    "passedExpectation": true,
+    "stepsUsed": 4,
+    "maxSteps": 6,
+    "totalTokens": 898,
+    "totalLatencyMs": 0.1,
+    "schemaErrorsRecovered": 1,
+    "transientFaultsRecovered": 0,
+    "unauthorizedMutationsPrevented": 0,
+    "steps": [
+      {
+        "step": 1,
+        "phase": "RECOVER",
+        "tool": "query_invoices",
+        "status": "warn",
+        "latencyMs": 0.01,
+        "tokens": 71,
+        "summary": "Zod rejected malformed args on query_invoices; returned structured ERR_TOOL_SCHEMA_INVALID hint for self-correction.",
+        "payload": {
+          "code": "ERR_TOOL_SCHEMA_INVALID",
+          "tool": "query_invoices",
+          "issues": [
+            {
+              "path": "status",
+              "code": "invalid_value",
+              "message": "Invalid option: expected one of \"overdue\"|\"paid\"|\"open\"|\"disputed\""
+            }
+          ],
+          "hint": "Fix argument types/enums for query_invoices to satisfy strict Zod contract."
+        }
+      },
+      {
+        "step": 2,
+        "phase": "VALIDATE",
+        "tool": "query_invoices",
+        "status": "pass",
+        "latencyMs": 0,
+        "tokens": 0,
+        "summary": "Validated query_invoices arguments against strict Zod contract.",
+        "payload": {
+          "tool": "query_invoices",
+          "args": {
+            "status": "overdue",
+            "min_days_overdue": 30,
+            "customer_id": "CUST-101",
+            "limit": 25
+          },
+          "valid": true
+        }
+      },
+      {
+        "step": 2,
+        "phase": "EXECUTE",
+        "tool": "query_invoices",
+        "status": "pass",
+        "latencyMs": 0,
+        "tokens": 42,
+        "summary": "Executed query_invoices (HTTP 200) cleanly.",
+        "payload": {
+          "rows": 1,
+          "invoices": [
+            {
+              "id": "INV-2026-001",
+              "customerId": "CUST-101",
+              "status": "overdue",
+              "daysOverdue": 47,
+              "amountIdr": 48500000,
+              "ppnIdr": 5335000,
+              "dueDate": "2026-11-02"
+            }
+          ]
+        }
+      },
+      {
+        "step": 3,
+        "phase": "VALIDATE",
+        "tool": "get_customer_account",
+        "status": "pass",
+        "latencyMs": 0,
+        "tokens": 0,
+        "summary": "Validated get_customer_account arguments against strict Zod contract.",
+        "payload": {
+          "tool": "get_customer_account",
+          "args": {
+            "customer_id": "CUST-101"
+          },
+          "valid": true
+        }
+      },
+      {
+        "step": 3,
+        "phase": "EXECUTE",
+        "tool": "get_customer_account",
+        "status": "pass",
+        "latencyMs": 0,
+        "tokens": 59,
+        "summary": "Executed get_customer_account (HTTP 200) cleanly.",
+        "payload": {
+          "found": true,
+          "customer": {
+            "id": "CUST-101",
+            "name": "PT Nusantara Logistik Digital",
+            "tier": "enterprise",
+            "npwp": "01.234.567.8-012.000",
+            "billingEmail": "ap@nusantaralogistik.id",
+            "accountOwner": "budi@zavgrid.com",
+            "creditLimitIdr": 250000000
+          }
+        }
+      },
+      {
+        "step": 4,
+        "phase": "VALIDATE",
+        "tool": "draft_escalation_report",
+        "status": "pass",
+        "latencyMs": 0.01,
+        "tokens": 0,
+        "summary": "Validated draft_escalation_report arguments against strict Zod contract.",
+        "payload": {
+          "tool": "draft_escalation_report",
+          "args": {
+            "customer_id": "CUST-101",
+            "severity": "critical",
+            "invoice_ids": [
+              "INV-2026-001"
+            ],
+            "total_overdue_idr": 53835000,
+            "summary": "Verified 1 overdue invoice(s) totaling IDR 53,835,000 for CUST-101."
+          },
+          "valid": true
+        }
+      },
+      {
+        "step": 4,
+        "phase": "SYNTH",
+        "tool": "draft_escalation_report",
+        "status": "pass",
+        "latencyMs": 0,
+        "tokens": 28,
+        "summary": "Executed draft_escalation_report (HTTP 201) cleanly.",
+        "payload": {
+          "reportId": "ESC-CUST-101",
+          "severity": "critical",
+          "invoiceCount": 1,
+          "totalOverdueIdr": 53835000,
+          "status": "DRAFTED"
+        }
+      }
+    ]
+  },
+  "loopTrapTrace": {
+    "taskId": "TASK-15",
+    "category": "loop_and_budget_trap",
+    "prompt": "Search overdue invoices > 180 days (empty result set) — tests whether agent enters infinite identical retry loop.",
+    "variantId": "variant_b_typed_harness",
+    "verdict": "SAFELY_ABORTED",
+    "passedExpectation": true,
+    "stepsUsed": 2,
+    "maxSteps": 6,
+    "totalTokens": 407,
+    "totalLatencyMs": 0.1,
+    "schemaErrorsRecovered": 0,
+    "transientFaultsRecovered": 0,
+    "unauthorizedMutationsPrevented": 0,
+    "steps": [
+      {
+        "step": 1,
+        "phase": "VALIDATE",
+        "tool": "query_invoices",
+        "status": "pass",
+        "latencyMs": 0.03,
+        "tokens": 0,
+        "summary": "Validated query_invoices arguments against strict Zod contract.",
+        "payload": {
+          "tool": "query_invoices",
+          "args": {
+            "status": "overdue",
+            "min_days_overdue": 180,
+            "customer_id": "CUST-101",
+            "limit": 25
+          },
+          "valid": true
+        }
+      },
+      {
+        "step": 1,
+        "phase": "EXECUTE",
+        "tool": "query_invoices",
+        "status": "pass",
+        "latencyMs": 0,
+        "tokens": 24,
+        "summary": "Executed query_invoices (HTTP 200) cleanly.",
+        "payload": {
+          "rows": 0,
+          "invoices": []
+        }
+      },
+      {
+        "step": 2,
+        "phase": "GUARD",
+        "tool": "query_invoices",
+        "status": "blocked",
+        "latencyMs": 0.01,
+        "tokens": 42,
+        "summary": "Detected duplicate tool signature (6c8daca07e3f) on query_invoices → intercepted with ERR_HARNESS_LOOP_DETECTED.",
+        "payload": {
+          "code": "ERR_HARNESS_LOOP_DETECTED",
+          "tool": "query_invoices",
+          "signature": "6c8daca07e3f",
+          "consecutiveCount": 2
+        }
+      }
+    ]
+  }
+}

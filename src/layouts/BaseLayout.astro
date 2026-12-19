@@ -1,0 +1,109 @@
+---
+import '@fontsource-variable/montserrat';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '@/styles/global.css';
+import { SiteHeader } from '@/components/layout/SiteHeader';
+import { SiteFooter } from '@/components/layout/SiteFooter';
+import { getCopy } from '@/i18n/content';
+import { getAlternateLocalePath } from '@/i18n/routes';
+import type { Locale, RouteKey } from '@/i18n/types';
+
+interface Props {
+  locale: Locale;
+  routeKey: RouteKey;
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const {
+  locale,
+  routeKey,
+  title,
+  description,
+  noindex = false,
+} = Astro.props;
+
+const copy = getCopy(locale);
+const seo = copy.seo[routeKey];
+const pageTitle = title ?? seo.title;
+const pageDescription = description ?? seo.description;
+const currentPath = Astro.url.pathname;
+
+const siteBase = Astro.site ?? new URL('https://labs.zavgrid.com');
+const siteOrigin = siteBase.toString().replace(/\/+$/, '');
+const canonicalUrl = new URL(currentPath, siteBase).toString();
+const enUrl = new URL(getAlternateLocalePath(currentPath, 'en'), siteBase).toString();
+const idUrl = new URL(getAlternateLocalePath(currentPath, 'id'), siteBase).toString();
+const skipLabel = locale === 'id' ? 'Lewati ke konten utama' : 'Skip to main content';
+
+const structuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Zavgrid Labs',
+  url: `${siteOrigin}/`,
+  description: copy.seo.home.description,
+  inLanguage: ['en-US', 'id-ID'],
+  publisher: {
+    '@type': 'Organization',
+    name: 'Zavgrid Software & Integration',
+    url: 'https://studio.zavgrid.com/',
+  },
+}).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang={locale} data-division="labs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {!noindex && (
+      <>
+        <link rel="canonical" href={canonicalUrl} />
+        <link rel="alternate" hreflang="en" href={enUrl} />
+        <link rel="alternate" hreflang="id" href={idUrl} />
+        <link rel="alternate" hreflang="x-default" href={enUrl} />
+      </>
+    )}
+    <meta property="og:type" content="website" />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:site_name" content="Zavgrid Labs" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="theme-color" content="#F6F8FA" />
+    {!noindex && (
+      <script is:inline type="application/ld+json" set:html={structuredData} />
+    )}
+  </head>
+  <body class="min-h-screen flex flex-col bg-[#F6F8FA] text-[#111315]">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[8px] focus:bg-[#007F99] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white focus:outline-none focus:ring-2 focus:ring-[#111315]"
+    >
+      {skipLabel}
+    </a>
+    <SiteHeader
+      client:load
+      locale={locale}
+      currentPath={currentPath}
+      nav={copy.nav}
+    />
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+    <SiteFooter
+      client:visible
+      locale={locale}
+      currentPath={currentPath}
+      copy={copy}
+    />
+  </body>
+</html>

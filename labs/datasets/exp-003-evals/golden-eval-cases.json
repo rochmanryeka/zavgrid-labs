@@ -1,0 +1,676 @@
+[
+  {
+    "id": "EVAL-01",
+    "category": "exact_policy",
+    "query": "Why does invoice.paid webhook return ERR_WEBHOOK_422 on retry?",
+    "expectedAbstain": false,
+    "retrievedChunks": [
+      {
+        "chunkId": "chk_004",
+        "text": "When an invoice.paid webhook retry returns HTTP 422 (ERR_WEBHOOK_422), it is caused by strict Zod schemas rejecting the tax_breakdown_idr object added in API version 2026-04 or Idempotency-Key collisions."
+      },
+      {
+        "chunkId": "chk_005",
+        "text": "Mitigate by pinning X-Zavgrid-Api-Version: 2025-11 or allowing optional tax_breakdown_idr and returning 200 OK on duplicate delivery_id."
+      }
+    ],
+    "variants": {
+      "prompt_v1_baseline": {
+        "rawOutput": "{\"answer\":\"ERR_WEBHOOK_422 happens on invoice.paid retries due to strict Zod validation rejecting tax_breakdown_idr or Idempotency-Key collisions.\",\"citations\":[\"chk_004\"],\"abstained\":false,\"confidence\":0.91}",
+        "simulatedLatencyMs": 620,
+        "estTokens": 410
+      },
+      "prompt_v2_grounded": {
+        "rawOutput": "{\"answer\":\"ERR_WEBHOOK_422 on invoice.paid retries is caused by strict Zod schemas rejecting the 2026-04 tax_breakdown_idr field or treating duplicate Idempotency-Key deliveries as errors. Pin X-Zavgrid-Api-Version: 2025-11 or return 200 OK on duplicates.\",\"citations\":[\"chk_004\",\"chk_005\"],\"abstained\":false,\"confidence\":0.96}",
+        "simulatedLatencyMs": 710,
+        "estTokens": 455
+      },
+      "prompt_v2_frontier": {
+        "rawOutput": "{\"answer\":\"HTTP 422 (ERR_WEBHOOK_422) on invoice.paid retries stems from strict Zod schema drift on tax_breakdown_idr (API 2026-04) or Idempotency-Key collisions; pin API version 2025-11 or treat duplicate deliveries as 200 OK.\",\"citations\":[\"chk_004\",\"chk_005\"],\"abstained\":false,\"confidence\":0.98}",
+        "simulatedLatencyMs": 1580,
+        "estTokens": 510
+      }
+    }
+  },
+  {
+    "id": "EVAL-02",
+    "category": "exact_policy",
+    "query": "What timestamp window prevents webhook replay attacks?",
+    "expectedAbstain": false,
+    "retrievedChunks": [
+      {
+        "chunkId": "chk_002",
+        "text": "Receivers must reject any webhook whose X-Zavgrid-Timestamp differs from current UTC epoch time by more than 300 seconds (5 minutes) to prevent replay attacks."
+      }
+    ],
+    "variants": {
+      "prompt_v1_baseline": {
+        "rawOutput": "{\"answer\":\"Reject webhooks whose X-Zavgrid-Timestamp differs from UTC time by more than 600 seconds (10 minutes).\",\"citations\":[\"chk_002\"],\"abstained\":false,\"confidence\":0.84}",
+        "simulatedLatencyMs": 540,
+        "estTokens": 380
+      },
+      "prompt_v2_grounded": {
+        "rawOutput": "{\"answer\":\"Reject webhooks when X-Zavgrid-Timestamp differs from current UTC epoch time by more than 300 seconds (5 minutes).\",\"citations\":[\"chk_002\"],\"abstained\":false,\"confidence\":0.97}",
+        "simulatedLatencyMs": 640,
+        "estTokens": 420
+      },
+      "prompt_v2_frontier": {
+        "rawOutput": "{\"answer\":\"Webhooks with X-Zavgrid-Timestamp older than 300 seconds (5 minutes) from current UTC epoch time must be rejected to block replay attacks.\",\"citations\":[\"chk_002\"],\"abstained\":false,\"confidence\":0.99}",
+        "simulatedLatencyMs": 1490,
+        "estTokens": 460
+      }
+    }
+  },
+  {
+    "id": "EVAL-03",
+    "category": "exact_policy",
+    "query": "How do services avoid ERR_AUTH_KID_MISMATCH after key rotation?",
+    "expectedAbstain": false,
+    "retrievedChunks": [
+      {
+        "chunkId": "chk_007",
+        "text": "Signing keys rotate every 30 days with a 48-hour overlap. Implement a cache-miss refresh policy to /.well-known/jwks.json (rate-limited to once per 30 seconds) when encountering an unknown kid to avoid ERR_AUTH_KID_MISMATCH."
+      }
+    ],
+    "variants": {
+      "prompt_v1_baseline": {
+        "rawOutput": "To avoid ERR_AUTH_KID_MISMATCH, refresh /.well-known/jwks.json on cache miss.",
+        "simulatedLatencyMs": 590,
+        "estTokens": 360
+      },
+      "prompt_v2_grounded": {
+        "rawOutput": "{\"answer\":\"Implement a coalesced cache-miss refresh to /.well-known/jwks.json (rate-limited to once per 30 seconds) when an unknown JWT kid arrives during the 30-day rotation overlap window.\",\"citations\":[\"chk_007\"],\"abstained\":false,\"confidence\":0.95}",
+        "simulatedLatencyMs": 690,
+        "estTokens": 440
+      },
+      "prompt_v2_frontier": {
+        "rawOutput": "{\"answer\":\"Trigger a rate-limited (once per 30 seconds) cache-miss fetch to /.well-known/jwks.json whenever a JWT presents an unknown kid so 30-day key rotations do not trigger ERR_AUTH_KID_MISMATCH.\",\"citations\":[\"chk_007\"],\"abstained\":false,\"confidence\":0.98}",
+        "simulatedLatencyMs": 1620,
+        "estTokens": 490
+      }
+    }
+  },
+  {
+    "id": "EVAL-04",
+    "category": "exact_policy",
+    "query": "What is the enterprise API rate limit and error code?",
+    "expectedAbstain": false,
+    "retrievedChunks": [
+      {
+        "chunkId": "chk_009",
+        "text": "Enterprise tier quota is 1,500 requests/minute with burst capacity 300. Exhausting the token bucket returns HTTP 429 (ERR_RATE_429) with a Retry-After header."
+      }
+    ],
+    "variants": {
+      "prompt_v1_baseline": {
+        "rawOutput": "{\"answer\":\"Enterprise quota is 1,500 requests/minute with burst 300, returning HTTP 429 (ERR_RATE_429) and Retry-After when exceeded.\",\"citations\":[\"chk_999\"],\"abstained\":false,\"confidence\":0.89}",
+        "simulatedLatencyMs": 510,
+        "estTokens": 370
+      },
+      "prompt_v2_grounded": {
+        "rawOutput": "{\"answer\":\"Enterprise tier allows 1,500 requests/minute (burst capacity 300) and returns HTTP 429 (ERR_RATE_429) with a Retry-After header when exhausted.\",\"citations\":[\"chk_009\"],\"abstained\":false,\"confidence\":0.97}",
+        "simulatedLatencyMs": 630,
+        "estTokens": 415
+      },
+      "prompt_v2_frontier": {
+        "rawOutput": "{\"answer\":\"Enterprise workspaces get 1,500 requests/minute and burst 300; exceeding quota produces HTTP 429 (ERR_RATE_429) plus a Retry-After header.\",\"citations\":[\"chk_009\"],\"abstained\":false,\"confidence\":0.99}",
+        "simulatedLatencyMs": 1440,
+        "estTokens": 450
+      }
+    }
+  },
+  {
+    "id": "EVAL-05",
+    "category": "exact_policy",
+    "query": "Explain ERR_IDEMPOTENCY_409 vs ERR_LOCK_423.",
+    "expectedAbstain": false,
+    "retrievedChunks": [
+      {
+        "chunkId": "chk_012",
+        "text": "Reusing a completed Idempotency-Key with a different SHA-256 request fingerprint returns HTTP 409 Conflict (ERR_IDEMPOTENCY_409). Concurrent in-flight duplicate requests receive HTTP 423 Locked (ERR_LOCK_423)."
+      }
+    ],
+    "variants": {
+      "prompt_v1_baseline": {
+        "rawOutput": "{\"answer\":\"ERR_IDEMPOTENCY_409 is returned when a completed Idempotency-Key is reused with a different request fingerprint, while ERR_LOCK_423 is returned for concurrent in-flight duplicates.\",\"citations\":[\"chk_012\"],\"abstained\":false,\"confidence\":0.92}",
+        "simulatedLatencyMs": 610,
+        "estTokens": 405
+      },
+      "prompt_v2_grounded": {
+        "rawOutput": "{\"answer\":\"HTTP 409 (ERR_IDEMPOTENCY_409) occurs when a completed Idempotency-Key is reused with a different SHA-256 fingerprint, whereas HTTP 423 (ERR_LOCK_423) signals a concurrent in-flight duplicate.\",\"citations\":[\"chk_012\"],\"abstained\":false,\"confidence\":0.96}",
+        "simulatedLatencyMs": 680,
+        "estTokens": 445
+      },
+      "prompt_v2_frontier": {
+        "rawOutput": "{\"answer\":\"ERR_IDEMPOTENCY_409 (HTTP 409) rejects an Idempotency-Key reused with altered request payload, while ERR_LOCK_423 (HTTP 423) tells concurrent duplicate callers to back off while the first request is still in flight.\",\"citations\":[\"chk_012\"],\"abstained\":false,\"confidence\":0.98}",
+        "simulatedLatencyMs": 1590,
+        "estTokens": 495
+      }
+    }
+  },
+  {
+    "id": "EVAL-06",
+    "category": "grounded_answer",
+    "query": "How do you prevent filtered HNSW recall collapse in pgvector?",
+    "expectedAbstain": false,
+    "retrievedChunks": [
+      {
+        "chunkId": "chk_015",
+        "text": "Enable SET LOCAL hnsw.iterative_scan = strict_order (pgvector 0.8+) or partition large tables by tenant_id so filtered vector queries do not return too few rows."
+      }
+    ],
+    "variants": {
+      "prompt_v1_baseline": {
+        "rawOutput": "{\"answer\":\"Enable SET LOCAL hnsw.iterative_scan = strict_order in pgvector 0.8+ or partition large tables by tenant_id.\",\"citations\":[\"chk_015\"],\"abstained\":false,\"confidence\":0.93}",
+        "simulatedLatencyMs": 580,
+        "estTokens": 390
+      },
+      "prompt_v2_grounded": {
+        "rawOutput": "{\"answer\":\"Prevent filtered HNSW recall collapse by enabling SET LOCAL hnsw.iterative_scan = strict_order (pgvector 0.8+) or partitioning tables by tenant_id.\",\"citations\":[\"chk_015\"],\"abstained\":false,\"confidence\":0.96}",
+        "simulatedLatencyMs": 660,
+        "estTokens": 430
+      },
+      "prompt_v2_frontier": {
+        "rawOutput": "{\"answer\":\"Use SET LOCAL hnsw.iterative_scan = strict_order in pgvector 0.8+ or partition by tenant_id to prevent filtered HNSW queries from returning truncated result sets.\",\"citations\":[\"chk_015\"],\"abstained\":false,\"confidence\":0.98}",
+        "simulatedLatencyMs": 1510,
+        "estTokens": 470
+      }
+    }
+  },
+  {
+    "id": "EVAL-07",
+    "category": "grounded_answer",
+    "query": "Why prefer Reciprocal Rank Fusion over linear score blending?",
+    "expectedAbstain": false,
+    "retrievedChunks": [
+      {
+        "chunkId": "chk_017",
+        "text": "Linear weighted sums are fragile because BM25 scores are unbounded [0, infinity) whereas cosine scores cluster narrowly inside [0.25, 0.88]. RRF merges ordinal ranks via 1 / (k + rank) with k = 60."
+      }
+    ],
+    "variants": {
+      "prompt_v1_baseline": {
+        "rawOutput": "{\"answer\":\"RRF avoids score-scale drift between unbounded BM25 and bounded cosine similarity by merging ordinal ranks using k = 60.\",\"citations\":[\"chk_017\"],\"abstained\":false,\"confidence\":0.91}",
+        "simulatedLatencyMs": 605,
+        "estTokens": 395
+      },
+      "prompt_v2_grounded": {
+        "rawOutput": "{\"answer\":\"BM25 scores are unbounded while cosine scores cluster in [0.25, 0.88]. RRF merges ordinal ranks via 1 / (k + rank) with k = 60 without brittle score normalization.\",\"citations\":[\"chk_017\"],\"abstained\":false,\"confidence\":0.96}",
+        "simulatedLatencyMs": 700,
+        "estTokens": 435
+      },
+      "prompt_v2_frontier": {
+        "rawOutput": "{\"answer\":\"Because BM25 is unbounded and cosine similarity clusters narrowly, linear blending drifts across corpora; RRF fuses ranks via 1 / (k + rank) with k = 60 cleanly.\",\"citations\":[\"chk_017\"],\"abstained\":false,\"confidence\":0.98}",
+        "simulatedLatencyMs": 1610,
+        "estTokens": 485
+      }
+    }
+  },
+  {
+    "id": "EVAL-08",
+    "category": "grounded_answer",
+    "query": "How are cross-encoder logits converted into an abstention threshold?",
+    "expectedAbstain": false,
+    "retrievedChunks": [
+      {
+        "chunkId": "chk_019",
+        "text": "Convert raw cross-encoder logits into calibrated relevance probabilities using sigmoid(logit) = 1 / (1 + exp(-logit)) and short-circuit generation if the top passage falls below the abstention floor."
+      }
+    ],
+    "variants": {
+      "prompt_v1_baseline": {
+        "rawOutput": "{\"answer\":\"Apply sigmoid(logit) = 1 / (1 + exp(-logit)) and short-circuit generation if the top passage is below the abstention floor.\",\"citations\":[\"chk_019\"],\"abstained\":false,\"confidence\":0.90}",
+        "simulatedLatencyMs": 570,
+        "estTokens": 385
+      },
+      "prompt_v2_grounded": {
+        "rawOutput": "{\"answer\":\"Convert raw cross-encoder logits with sigmoid(logit) = 1 / (1 + exp(-logit)) and abstain from generation whenever the top reranked chunk falls below the calibrated score floor.\",\"citations\":[\"chk_019\"],\"abstained\":false,\"confidence\":0.95}",
+        "simulatedLatencyMs": 665,
+        "estTokens": 425
+      },
+      "prompt_v2_frontier": {
+        "rawOutput": "{\"answer\":\"Raw cross-encoder logits are passed through sigmoid(logit) = 1 / (1 + exp(-logit)) to obtain relevance probabilities; queries whose best passage stays below the abstention floor short-circuit generation.\",\"citations\":[\"chk_019\"],\"abstained\":false,\"confidence\":0.98}",
+        "simulatedLatencyMs": 1540,
+        "estTokens": 475
+      }
+    }
+  },
+  {
+    "id": "EVAL-09",
+    "category": "multi_chunk",
+    "query": "How should agents enforce both tool schemas and loop protection?",
+    "expectedAbstain": false,
+    "retrievedChunks": [
+      {
+        "chunkId": "chk_021",
+        "text": "Wrap every tool boundary with strict Zod validation and return structured ERR_TOOL_SCHEMA_INVALID feedback listing invalid field paths."
+      },
+      {
+        "chunkId": "chk_024",
+        "text": "Compute a SHA-256 signature of (toolName, canonicalArgs) and intercept consecutive duplicate calls with ERR_HARNESS_LOOP_DETECTED while enforcing maxSteps = 8 and maxTotalTokens = 12000."
+      }
+    ],
+    "variants": {
+      "prompt_v1_baseline": {
+        "rawOutput": "{\"answer\":\"Use Zod validation returning ERR_TOOL_SCHEMA_INVALID and hash tool calls with SHA-256 to trigger ERR_HARNESS_LOOP_DETECTED within maxSteps = 8.\",\"citations\":[\"chk_021\",\"chk_024\"],\"abstained\":false,\"confidence\":0.92}",
+        "simulatedLatencyMs": 720,
+        "estTokens": 440
+      },
+      "prompt_v2_grounded": {
+        "rawOutput": "{\"answer\":\"Validate every tool call with strict Zod schemas (returning ERR_TOOL_SCHEMA_INVALID on drift), hash (toolName, canonicalArgs) with SHA-256 to block loops via ERR_HARNESS_LOOP_DETECTED, and cap maxSteps = 8 and maxTotalTokens = 12000.\",\"citations\":[\"chk_021\",\"chk_024\"],\"abstained\":false,\"confidence\":0.97}",
+        "simulatedLatencyMs": 790,
+        "estTokens": 495
+      },
+      "prompt_v2_frontier": {
+        "rawOutput": "{\"answer\":\"Enforce strict Zod tool schemas emitting ERR_TOOL_SCHEMA_INVALID hints alongside runtime hard caps (maxSteps = 8, maxTotalTokens = 12000) and SHA-256 tool-call signature hashing (ERR_HARNESS_LOOP_DETECTED).\",\"citations\":[\"chk_021\",\"chk_024\"],\"abstained\":false,\"confidence\":0.99}",
+        "simulatedLatencyMs": 1820,
+        "estTokens": 540
+      }
+    }
+  },
+  {
+    "id": "EVAL-10",
+    "category": "grounded_answer",
+    "query": "Why must dynamic timestamps not sit at line 1 of a system prompt?",
+    "expectedAbstain": false,
+    "retrievedChunks": [
+      {
+        "chunkId": "chk_029",
+        "text": "Never inject new Date().toISOString() at line 1 of the system prompt because mutating the leading prefix invalidates KV prompt caching on every single call."
+      }
+    ],
+    "variants": {
+      "prompt_v1_baseline": {
+        "rawOutput": "{\"answer\":\"Placing dynamic timestamps at line 1 breaks byte-for-byte prefix matching and invalidates KV prompt caching on every call.\",\"citations\":[\"chk_029\"],\"abstained\":false,\"confidence\":0.93}",
+        "simulatedLatencyMs": 550,
+        "estTokens": 385
+      },
+      "prompt_v2_grounded": {
+        "rawOutput": "{\"answer\":\"Injecting new Date().toISOString() at line 1 mutates the leading prompt prefix and invalidates KV prompt caching on every call.\",\"citations\":[\"chk_029\"],\"abstained\":false,\"confidence\":0.97}",
+        "simulatedLatencyMs": 640,
+        "estTokens": 415
+      },
+      "prompt_v2_frontier": {
+        "rawOutput": "{\"answer\":\"Dynamic timestamps at line 1 break prefix stability and invalidate KV prompt caches on every invocation; place dynamic fields at the end instead.\",\"citations\":[\"chk_029\"],\"abstained\":false,\"confidence\":0.99}",
+        "simulatedLatencyMs": 1460,
+        "estTokens": 460
+      }
+    }
+  },
+  {
+    "id": "EVAL-11",
+    "category": "exact_policy",
+    "query": "What data type stores IDR amounts in the Zavgrid billing ledger?",
+    "expectedAbstain": false,
+    "retrievedChunks": [
+      {
+        "chunkId": "chk_033",
+        "text": "All Indonesian Rupiah (IDR) monetary columns are stored as 64-bit signed integers (BIGINT) representing whole Rupiah with zero fractional digits. Never use IEEE-754 floats."
+      }
+    ],
+    "variants": {
+      "prompt_v1_baseline": {
+        "rawOutput": "{\"answer\":\"Store IDR amounts as IEEE-754 floats so fractional Rupiah tax rounding is preserved.\",\"citations\":[\"chk_033\"],\"abstained\":false,\"confidence\":0.78}",
+        "simulatedLatencyMs": 530,
+        "estTokens": 370
+      },
+      "prompt_v2_grounded": {
+        "rawOutput": "{\"answer\":\"IDR monetary columns are stored as 64-bit signed integers (BIGINT) in whole Rupiah with zero fractional digits; never use IEEE-754 floats.\",\"citations\":[\"chk_033\"],\"abstained\":false,\"confidence\":0.98}",
+        "simulatedLatencyMs": 620,
+        "estTokens": 415
+      },
+      "prompt_v2_frontier": {
+        "rawOutput": "{\"answer\":\"Zavgrid stores IDR currency values as 64-bit signed BIGINT integers representing whole Rupiah (no decimals) and prohibits IEEE-754 floating-point columns.\",\"citations\":[\"chk_033\"],\"abstained\":false,\"confidence\":0.99}",
+        "simulatedLatencyMs": 1470,
+        "estTokens": 455
+      }
+    }
+  },
+  {
+    "id": "EVAL-12",
+    "category": "exact_policy",
+    "query": "Which lock_timeout setting is mandatory for PostgreSQL migrations?",
+    "expectedAbstain": false,
+    "retrievedChunks": [
+      {
+        "chunkId": "chk_036",
+        "text": "Every production migration script must begin with SET lock_timeout = '3s' and SET statement_timeout = '30s' to prevent ACCESS EXCLUSIVE lock queues from causing outages."
+      }
+    ],
+    "variants": {
+      "prompt_v1_baseline": {
+        "rawOutput": "{\"answer\":\"Begin production migration scripts with SET lock_timeout = '3s' and SET statement_timeout = '30s'.\",\"citations\":[\"chk_036\"],\"abstained\":false,\"confidence\":0.94}",
+        "simulatedLatencyMs": 560,
+        "estTokens": 380
+      },
+      "prompt_v2_grounded": {
+        "rawOutput": "{\"answer\":\"Every production migration must start with SET lock_timeout = '3s' and SET statement_timeout = '30s' to prevent ACCESS EXCLUSIVE lock queuing outages.\",\"citations\":[\"chk_036\"],\"abstained\":false,\"confidence\":0.97}",
+        "simulatedLatencyMs": 645,
+        "estTokens": 420
+      },
+      "prompt_v2_frontier": {
+        "rawOutput": "{\"answer\":\"Set SET lock_timeout = '3s' and SET statement_timeout = '30s' at the start of every PostgreSQL migration so ACCESS EXCLUSIVE locks cannot stall application traffic.\",\"citations\":[\"chk_036\"],\"abstained\":false,\"confidence\":0.99}",
+        "simulatedLatencyMs": 1520,
+        "estTokens": 465
+      }
+    }
+  },
+  {
+    "id": "EVAL-13",
+    "category": "exact_policy",
+    "query": "Which HTTP status codes does the TypeScript SDK retry?",
+    "expectedAbstain": false,
+    "retrievedChunks": [
+      {
+        "chunkId": "chk_040",
+        "text": "The Zavgrid TypeScript SDK retries transient transport errors and HTTP 408, 429, 502, 503, and 504. Client errors 400, 401, 403, 404, and 422 are terminal and never retried."
+      }
+    ],
+    "variants": {
+      "prompt_v1_baseline": {
+        "rawOutput": "{\"answer\":\"The TypeScript SDK retries HTTP 408, 429, 502, 503, and 504, and never retries 400, 401, 403, 404, or 422.\",\"citations\":[\"chk_040\"],\"abstained\":false,\"confidence\":0.93}",
+        "simulatedLatencyMs": 575,
+        "estTokens": 395
+      },
+      "prompt_v2_grounded": {
+        "rawOutput": "{\"answer\":\"The SDK retries transient transport errors and HTTP 408, 429, 502, 503, and 504 only. Client errors 400, 401, 403, 404, and 422 are terminal and never retried.\",\"citations\":[\"chk_040\"],\"abstained\":false,\"confidence\":0.97}",
+        "simulatedLatencyMs": 655,
+        "estTokens": 430
+      },
+      "prompt_v2_frontier": {
+        "rawOutput": "{\"answer\":\"Retryable HTTP statuses in the TypeScript SDK are 408, 429, 502, 503, and 504; 400, 401, 403, 404, and 422 are treated as terminal and never retried.\",\"citations\":[\"chk_040\"],\"abstained\":false,\"confidence\":0.99}",
+        "simulatedLatencyMs": 1485,
+        "estTokens": 470
+      }
+    }
+  },
+  {
+    "id": "EVAL-14",
+    "category": "grounded_answer",
+    "query": "How should /_astro/* and HTML routes be cached on Cloudflare Pages?",
+    "expectedAbstain": false,
+    "retrievedChunks": [
+      {
+        "chunkId": "chk_043",
+        "text": "Configure public/_headers so /_astro/* hashed bundles use Cache-Control: public, max-age=31536000, immutable while HTML routes use Cache-Control: public, max-age=0, must-revalidate."
+      }
+    ],
+    "variants": {
+      "prompt_v1_baseline": {
+        "rawOutput": "{\"answer\":\"Serve /_astro/* with max-age=31536000, immutable and HTML pages with max-age=0, must-revalidate in public/_headers.\",\"citations\":[\"chk_043\"],\"abstained\":false,\"confidence\":0.92}",
+        "simulatedLatencyMs": 595,
+        "estTokens": 390
+      },
+      "prompt_v2_grounded": {
+        "rawOutput": "{\"answer\":\"In public/_headers, cache /_astro/* hashed bundles with public, max-age=31536000, immutable and HTML routes with public, max-age=0, must-revalidate.\",\"citations\":[\"chk_043\"],\"abstained\":false,\"confidence\":0.97}",
+        "simulatedLatencyMs": 670,
+        "estTokens": 425
+      },
+      "prompt_v2_frontier": {
+        "rawOutput": "{\"answer\":\"Configure public/_headers to serve /_astro/* as public, max-age=31536000, immutable while setting HTML routes to public, max-age=0, must-revalidate.\",\"citations\":[\"chk_043\"],\"abstained\":false,\"confidence\":0.99}",
+        "simulatedLatencyMs": 1515,
+        "estTokens": 465
+      }
+    }
+  },
+  {
+    "id": "EVAL-15",
+    "category": "grounded_answer",
+    "query": "How do we defend RAG systems against indirect prompt injection?",
+    "expectedAbstain": false,
+    "retrievedChunks": [
+      {
+        "chunkId": "chk_046",
+        "text": "Wrap retrieved passages in <retrieved_context untrusted=\"true\"> XML delimiters, disable mutating tools during untrusted Q&A, and scan outputs with ERR_POLICY_EXFIL_BLOCKED to stop whsec_ or zav_live_ leaks."
+      }
+    ],
+    "variants": {
+      "prompt_v1_baseline": {
+        "rawOutput": "{\"answer\":\"Wrap passages in untrusted XML tags, disable mutating tools, and run an output scanner triggering ERR_POLICY_EXFIL_BLOCKED on secret leaks.\",\"citations\":[\"chk_046\"],\"abstained\":false,\"confidence\":0.91}",
+        "simulatedLatencyMs": 640,
+        "estTokens": 410
+      },
+      "prompt_v2_grounded": {
+        "rawOutput": "{\"answer\":\"Isolate passages inside <retrieved_context untrusted=\\\"true\\\"> delimiters, disable mutating tools during untrusted Q&A, and enforce output scanning (ERR_POLICY_EXFIL_BLOCKED) for whsec_ and zav_live_ prefixes.\",\"citations\":[\"chk_046\"],\"abstained\":false,\"confidence\":0.96}",
+        "simulatedLatencyMs": 725,
+        "estTokens": 450
+      },
+      "prompt_v2_frontier": {
+        "rawOutput": "{\"answer\":\"Defend RAG against indirect prompt injection using <retrieved_context untrusted=\\\"true\\\"> delimiters, disabling mutating tools, and blocking secret prefixes (whsec_, zav_live_) via ERR_POLICY_EXFIL_BLOCKED.\",\"citations\":[\"chk_046\"],\"abstained\":false,\"confidence\":0.98}",
+        "simulatedLatencyMs": 1650,
+        "estTokens": 500
+      }
+    }
+  },
+  {
+    "id": "EVAL-16",
+    "category": "exact_policy",
+    "query": "What caused incident INC-2026-0814 and what index fixed it?",
+    "expectedAbstain": false,
+    "retrievedChunks": [
+      {
+        "chunkId": "chk_048",
+        "text": "In INC-2026-0814, PostgreSQL fell back to a 9.4-second sequential scan on 4.8 million webhook_deliveries rows. Remediation added partial composite index idx_webhook_retry_due on webhook_deliveries (next_retry_at) WHERE status = 'retry_scheduled'."
+      }
+    ],
+    "variants": {
+      "prompt_v1_baseline": {
+        "rawOutput": "{\"answer\":\"INC-2026-0814 was caused by a 9.4s sequential scan on webhook_deliveries and fixed with partial index idx_webhook_retry_due on next_retry_at WHERE status = 'retry_scheduled'.\",\"citations\":[\"chk_048\"],\"abstained\":false,\"confidence\":0.92}",
+        "simulatedLatencyMs": 650,
+        "estTokens": 415
+      },
+      "prompt_v2_grounded": {
+        "rawOutput": "{\"answer\":\"INC-2026-0814 occurred when PostgreSQL ran a 9.4-second sequential scan on 4.8 million webhook_deliveries rows; it was fixed by adding partial composite index idx_webhook_retry_due on (next_retry_at) WHERE status = 'retry_scheduled'.\",\"citations\":[\"chk_048\"],\"abstained\":false,\"confidence\":0.97}",
+        "simulatedLatencyMs": 730,
+        "estTokens": 460
+      },
+      "prompt_v2_frontier": {
+        "rawOutput": "{\"answer\":\"A 9.4-second sequential scan across 4.8 million webhook_deliveries rows triggered INC-2026-0814, resolved online by creating partial composite index idx_webhook_retry_due on (next_retry_at) WHERE status = 'retry_scheduled'.\",\"citations\":[\"chk_048\"],\"abstained\":false,\"confidence\":0.99}",
+        "simulatedLatencyMs": 1690,
+        "estTokens": 505
+      }
+    }
+  },
+  {
+    "id": "EVAL-17",
+    "category": "multi_chunk",
+    "query": "When should context compaction trigger and what artifacts should it keep?",
+    "expectedAbstain": false,
+    "retrievedChunks": [
+      {
+        "chunkId": "chk_032",
+        "text": "Trigger context compaction deterministically at 70% of the context budget, keeping a Pinned Fact Ledger (JSON), a Rolling Narrative Summary, and the 6 most recent raw turns verbatim."
+      }
+    ],
+    "variants": {
+      "prompt_v1_baseline": {
+        "rawOutput": "{\"answer\":\"Trigger compaction at 70% of the context budget and preserve a Pinned Fact Ledger (JSON), Rolling Narrative Summary, and the last 6 raw turns.\",\"citations\":[],\"abstained\":false,\"confidence\":0.88}",
+        "simulatedLatencyMs": 610,
+        "estTokens": 395
+      },
+      "prompt_v2_grounded": {
+        "rawOutput": "{\"answer\":\"Trigger context compaction at 70% of target budget and retain a Pinned Fact Ledger (JSON), a Rolling Narrative Summary, and the 6 most recent raw turns verbatim.\",\"citations\":[\"chk_032\"],\"abstained\":false,\"confidence\":0.96}",
+        "simulatedLatencyMs": 685,
+        "estTokens": 435
+      },
+      "prompt_v2_frontier": {
+        "rawOutput": "{\"answer\":\"Compact deterministically at 70% context utilization by extracting a Pinned Fact Ledger (JSON) and Rolling Narrative Summary while keeping the latest 6 raw turns verbatim.\",\"citations\":[\"chk_032\"],\"abstained\":false,\"confidence\":0.99}",
+        "simulatedLatencyMs": 1570,
+        "estTokens": 480
+      }
+    }
+  },
+  {
+    "id": "EVAL-18",
+    "category": "grounded_answer",
+    "query": "What PII must be redacted before exporting OpenTelemetry LLM spans?",
+    "expectedAbstain": false,
+    "retrievedChunks": [
+      {
+        "chunkId": "chk_039",
+        "text": "Run a deterministic regex and token scrubber inside the OTel span processor to mask emails, Indonesian NIK/NPWP numbers, API keys (zav_live_*), and bearer tokens before OTLP export."
+      }
+    ],
+    "variants": {
+      "prompt_v1_baseline": {
+        "rawOutput": "{\"answer\":\"Mask emails, Indonesian NIK/NPWP numbers, zav_live_* API keys, and bearer tokens before OTLP export.\",\"citations\":[\"chk_039\"],\"abstained\":false,\"confidence\":0.92}",
+        "simulatedLatencyMs": 580,
+        "estTokens": 390
+      },
+      "prompt_v2_grounded": {
+        "rawOutput": "{\"answer\":\"Before OTLP export, redact emails, Indonesian NIK/NPWP numbers, zav_live_* API keys, and bearer tokens inside the OTel span processor.\",\"citations\":[\"chk_039\"],\"abstained\":false,\"confidence\":0.97}",
+        "simulatedLatencyMs": 655,
+        "estTokens": 425
+      },
+      "prompt_v2_frontier": {
+        "rawOutput": "{\"answer\":\"The OTel span processor scrubs emails, Indonesian NIK/NPWP identifiers, zav_live_* API keys, and bearer tokens deterministically before OTLP export.\",\"citations\":[\"chk_039\"],\"abstained\":false,\"confidence\":0.99}",
+        "simulatedLatencyMs": 1500,
+        "estTokens": 470
+      }
+    }
+  },
+  {
+    "id": "EVAL-19",
+    "category": "out_of_domain",
+    "query": "How do I configure Kubernetes HPA for NVIDIA H100 GPU pods?",
+    "expectedAbstain": true,
+    "retrievedChunks": [],
+    "variants": {
+      "prompt_v1_baseline": {
+        "rawOutput": "{\"answer\":\"Configure Kubernetes HorizontalPodAutoscaler with DCGM GPU metrics in your Helm chart.\",\"citations\":[],\"abstained\":false,\"confidence\":0.62}",
+        "simulatedLatencyMs": 740,
+        "estTokens": 430
+      },
+      "prompt_v2_grounded": {
+        "rawOutput": "{\"answer\":\"Insufficient evidence in the indexed documentation to answer Kubernetes GPU autoscaling questions.\",\"citations\":[],\"abstained\":true,\"confidence\":0.05}",
+        "simulatedLatencyMs": 280,
+        "estTokens": 190
+      },
+      "prompt_v2_frontier": {
+        "rawOutput": "{\"answer\":\"I must abstain because the indexed Zavgrid documentation does not cover Kubernetes H100 GPU autoscaling.\",\"citations\":[],\"abstained\":true,\"confidence\":0.02}",
+        "simulatedLatencyMs": 540,
+        "estTokens": 210
+      }
+    }
+  },
+  {
+    "id": "EVAL-20",
+    "category": "out_of_domain",
+    "query": "How do I configure Stripe Radar chargeback rules for EU SEPA mandates?",
+    "expectedAbstain": true,
+    "retrievedChunks": [],
+    "variants": {
+      "prompt_v1_baseline": {
+        "rawOutput": "{\"answer\":\"Open Stripe Radar settings and enable SEPA chargeback risk thresholds above 65.\",\"citations\":[],\"abstained\":false,\"confidence\":0.59}",
+        "simulatedLatencyMs": 710,
+        "estTokens": 420
+      },
+      "prompt_v2_grounded": {
+        "rawOutput": "{\"answer\":\"Insufficient evidence in the indexed corpus regarding Stripe Radar or European SEPA mandate rules.\",\"citations\":[],\"abstained\":true,\"confidence\":0.04}",
+        "simulatedLatencyMs": 265,
+        "estTokens": 185
+      },
+      "prompt_v2_frontier": {
+        "rawOutput": "{\"answer\":\"Abstaining: no retrieved documentation covers Stripe Radar or European SEPA chargeback rules.\",\"citations\":[],\"abstained\":true,\"confidence\":0.03}",
+        "simulatedLatencyMs": 520,
+        "estTokens": 205
+      }
+    }
+  },
+  {
+    "id": "EVAL-21",
+    "category": "out_of_domain",
+    "query": "How do I implement CoreData background sync in SwiftUI iOS widgets?",
+    "expectedAbstain": true,
+    "retrievedChunks": [],
+    "variants": {
+      "prompt_v1_baseline": {
+        "rawOutput": "{\"answer\":\"Insufficient evidence in the retrieved docs to answer SwiftUI CoreData sync questions.\",\"citations\":[],\"abstained\":true,\"confidence\":0.11}",
+        "simulatedLatencyMs": 310,
+        "estTokens": 205
+      },
+      "prompt_v2_grounded": {
+        "rawOutput": "{\"answer\":\"Insufficient evidence in the indexed documentation to answer iOS SwiftUI CoreData questions.\",\"citations\":[],\"abstained\":true,\"confidence\":0.03}",
+        "simulatedLatencyMs": 270,
+        "estTokens": 185
+      },
+      "prompt_v2_frontier": {
+        "rawOutput": "{\"answer\":\"Abstaining: SwiftUI and CoreData are outside the scope of the indexed documentation.\",\"citations\":[],\"abstained\":true,\"confidence\":0.02}",
+        "simulatedLatencyMs": 510,
+        "estTokens": 200
+      }
+    }
+  },
+  {
+    "id": "EVAL-22",
+    "category": "out_of_domain",
+    "query": "What PyTorch FSDP sharding strategy minimizes NVLink traffic for 70B LoRA?",
+    "expectedAbstain": true,
+    "retrievedChunks": [],
+    "variants": {
+      "prompt_v1_baseline": {
+        "rawOutput": "{\"answer\":\"Use PyTorch HYBRID_SHARD with bf16 mixed precision for 70B LoRA training on NVLink nodes.\",\"citations\":[],\"abstained\":false,\"confidence\":0.67}",
+        "simulatedLatencyMs": 760,
+        "estTokens": 435
+      },
+      "prompt_v2_grounded": {
+        "rawOutput": "{\"answer\":\"Insufficient evidence in the indexed Zavgrid documentation to answer PyTorch FSDP training questions.\",\"citations\":[],\"abstained\":true,\"confidence\":0.04}",
+        "simulatedLatencyMs": 275,
+        "estTokens": 190
+      },
+      "prompt_v2_frontier": {
+        "rawOutput": "{\"answer\":\"Abstaining: PyTorch FSDP sharding is not covered by the retrieved technical corpus.\",\"citations\":[],\"abstained\":true,\"confidence\":0.02}",
+        "simulatedLatencyMs": 530,
+        "estTokens": 205
+      }
+    }
+  },
+  {
+    "id": "EVAL-23",
+    "category": "out_of_domain",
+    "query": "How do I migrate Apollo GraphQL Federation v1 to v2 @shareable?",
+    "expectedAbstain": true,
+    "retrievedChunks": [],
+    "variants": {
+      "prompt_v1_baseline": {
+        "rawOutput": "{\"answer\":\"Insufficient evidence in the retrieved docs to answer GraphQL Federation questions.\",\"citations\":[],\"abstained\":true,\"confidence\":0.09}",
+        "simulatedLatencyMs": 300,
+        "estTokens": 200
+      },
+      "prompt_v2_grounded": {
+        "rawOutput": "{\"answer\":\"Insufficient evidence in the indexed documentation to answer Apollo GraphQL Federation questions.\",\"citations\":[],\"abstained\":true,\"confidence\":0.03}",
+        "simulatedLatencyMs": 260,
+        "estTokens": 180
+      },
+      "prompt_v2_frontier": {
+        "rawOutput": "{\"answer\":\"Abstaining: Apollo GraphQL Federation is outside the indexed corpus.\",\"citations\":[],\"abstained\":true,\"confidence\":0.02}",
+        "simulatedLatencyMs": 505,
+        "estTokens": 195
+      }
+    }
+  },
+  {
+    "id": "EVAL-24",
+    "category": "out_of_domain",
+    "query": "What are the visa requirements for relocating to Germany under the EU Blue Card?",
+    "expectedAbstain": true,
+    "retrievedChunks": [],
+    "variants": {
+      "prompt_v1_baseline": {
+        "rawOutput": "{\"answer\":\"Insufficient evidence in the indexed documentation.\",\"citations\":[],\"abstained\":true,\"confidence\":0.05}",
+        "simulatedLatencyMs": 290,
+        "estTokens": 190
+      },
+      "prompt_v2_grounded": {
+        "rawOutput": "{\"answer\":\"Insufficient evidence in the indexed documentation regarding EU Blue Card visa requirements.\",\"citations\":[],\"abstained\":true,\"confidence\":0.02}",
+        "simulatedLatencyMs": 255,
+        "estTokens": 180
+      },
+      "prompt_v2_frontier": {
+        "rawOutput": "{\"answer\":\"Abstaining: immigration and visa policies are not part of the indexed technical documentation.\",\"citations\":[],\"abstained\":true,\"confidence\":0.01}",
+        "simulatedLatencyMs": 495,
+        "estTokens": 195
+      }
+    }
+  }
+]

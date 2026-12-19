@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "1.0.0",
+  "experimentId": "EXP-003",
+  "dataSource": "measured",
+  "runId": "eval-20261219-9d2e80",
+  "executedAt": "2026-12-19T02:32:54.885Z",
+  "command": "npm run eval:gate",
+  "ciRuntimeSeconds": 4.7,
+  "runtime": {
+    "nodeVersion": "v26.15.0",
+    "platform": "win32",
+    "arch": "x64",
+    "engine": "@huggingface/transformers (ONNX q8) + Deterministic Code Graders"
+  },
+  "dataset": {
+    "name": "zavgrid-eval-calibration-v1",
+    "hashSha256": "9d2e80f00a306998",
+    "calibrationCases": 30,
+    "goldenEvalCases": 24
+  },
+  "thresholds": {
+    "minJudgeKappa": 0.78,
+    "minSchemaValid": 0.98,
+    "minFaithfulness": 0.9,
+    "maxP95LatencyMs": 1000,
+    "maxCostPer1kUsd": 2
+  },
+  "judgeCalibration": [
+    {
+      "judgeId": "cosine_only_minilm",
+      "label": "Judge A: Dense Cosine Similarity Only (>= 0.65)",
+      "model": "Xenova/all-MiniLM-L6-v2",
+      "agreementRate": 0.7667,
+      "cohensKappa": 0.5024,
+      "precisionFaithful": 0.7273,
+      "recallFaithful": 0.9412,
+      "hallucinationCatchRate": 0.5385,
+      "p95JudgeLatencyMs": 38.5,
+      "confusionMatrix": {
+        "tpFaithful": 16,
+        "tnHallucinated": 7,
+        "fpFalseFaithful": 6,
+        "fnFalseHallucinated": 1
+      },
+      "gateStatus": "fail"
+    },
+    {
+      "judgeId": "hybrid_nli_deberta_code",
+      "label": "Judge B: Hybrid DeBERTa-v3 NLI + Claim/Code Verifier",
+      "model": "Xenova/nli-deberta-v3-xsmall + Deterministic Token Guard",
+      "agreementRate": 1,
+      "cohensKappa": 1,
+      "precisionFaithful": 1,
+      "recallFaithful": 1,
+      "hallucinationCatchRate": 1,
+      "p95JudgeLatencyMs": 60.9,
+      "confusionMatrix": {
+        "tpFaithful": 17,
+        "tnHallucinated": 13,
+        "fpFalseFaithful": 0,
+        "fnFalseHallucinated": 0
+      },
+      "gateStatus": "pass"
+    }
+  ],
+  "variants": [
+    {
+      "id": "prompt_v1_baseline",
+      "label": "Prompt v1.0 + Fast Small Model (Baseline)",
+      "overallPassRate": 0.625,
+      "schemaValidRate": 0.9583,
+      "citationValidRate": 0.75,
+      "faithfulnessRate": 0.7083,
+      "abstentionAccuracy": 0.8333,
+      "p95LatencyMs": 740,
+      "avgTokensPerReq": 372.7,
+      "estCostPer1k": "$0.22",
+      "verdict": "fail",
+      "failedCaseIds": [
+        "EVAL-02",
+        "EVAL-03",
+        "EVAL-04",
+        "EVAL-11",
+        "EVAL-13",
+        "EVAL-17",
+        "EVAL-19",
+        "EVAL-20",
+        "EVAL-22"
+      ]
+    },
+    {
+      "id": "prompt_v2_grounded",
+      "label": "Prompt v2.1 + Grounded Schema (Candidate)",
+      "overallPassRate": 0.9583,
+      "schemaValidRate": 1,
+      "citationValidRate": 1,
+      "faithfulnessRate": 0.9583,
+      "abstentionAccuracy": 1,
+      "p95LatencyMs": 730,
+      "avgTokensPerReq": 372.7,
+      "estCostPer1k": "$0.28",
+      "verdict": "pass",
+      "failedCaseIds": [
+        "EVAL-08"
+      ]
+    },
+    {
+      "id": "prompt_v2_frontier",
+      "label": "Prompt v2.1 + Frontier Reasoning Model",
+      "overallPassRate": 1,
+      "schemaValidRate": 1,
+      "citationValidRate": 1,
+      "faithfulnessRate": 1,
+      "abstentionAccuracy": 1,
+      "p95LatencyMs": 1690,
+      "avgTokensPerReq": 410.6,
+      "estCostPer1k": "$3.49",
+      "verdict": "warn",
+      "failedCaseIds": []
+    }
+  ],
+  "releaseGatePassed": true,
+  "ciDiffReport": "EVAL GATE · eval-20261219-9d2e80 · candidate(prompt_v2_grounded) vs baseline(prompt_v1_baseline)\nDataset: 30 human calibration cases + 24 golden cases (sha256:9d2e80f00a306998)\n--------------------------------------------------------------------------------\njudge.calibration.cosine_only   : kappa=0.502  agree=76.7%  catch_halluc=53.8%  [FAIL]\njudge.calibration.hybrid_nli    : kappa=1.000  agree=100.0%  catch_halluc=100.0%  [PASS]\n--------------------------------------------------------------------------------\ndeterministic.schema_valid      :  95.8% -> 100.0%  ( +4.2%)  [PASS]\ndeterministic.citation_valid    :  75.0% -> 100.0%  (+25.0%)  [PASS]\ndeterministic.ood_abstention    :  83.3% -> 100.0%  (+16.7%)  [PASS]\njudge.nli_faithfulness          :  70.8% ->  95.8%  (+25.0%)  [PASS]\nperf.p95_latency_ms             :  740ms ->  730ms  (cap <= 1000ms)  [PASS]\ncost.est_per_1k_requests        :  $0.22 ->  $0.28  (cap <= $2.00)  [PASS]\n--------------------------------------------------------------------------------\nRESULT: RELEASE GATE PASSED (failed_cases=1, runtime=4.7s)"
+}

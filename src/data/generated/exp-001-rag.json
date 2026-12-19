@@ -1,0 +1,311 @@
+{
+  "schemaVersion": "1.0.0",
+  "experimentId": "EXP-001",
+  "dataSource": "measured",
+  "runId": "rag-20261219-59d636",
+  "executedAt": "2026-12-19T02:02:48.031Z",
+  "command": "npm run bench:rag",
+  "runtime": {
+    "nodeVersion": "v26.15.0",
+    "platform": "win32",
+    "arch": "x64",
+    "engine": "@huggingface/transformers (ONNX q8)"
+  },
+  "models": {
+    "lexical": "Okapi BM25 (k1=1.2, b=0.75) + Technical Tokenizer",
+    "embedding": "Xenova/all-MiniLM-L6-v2",
+    "embeddingDimensions": 384,
+    "reranker": "Xenova/ms-marco-MiniLM-L-6-v2"
+  },
+  "dataset": {
+    "name": "zavgrid-tech-docs-v1",
+    "hashSha256": "59d6362627c428b2",
+    "documentCount": 20,
+    "totalWords": 2977,
+    "totalQueries": 40,
+    "inDomainQueries": 32,
+    "outOfDomainQueries": 8
+  },
+  "variants": [
+    {
+      "id": "baseline_fixed_dense",
+      "label": "Baseline: Fixed 200w + Dense Only",
+      "chunkStrategy": "Fixed sliding window (200 words, 20 overlap)",
+      "chunkCount": 20,
+      "avgChunkTokens": 198.1,
+      "recallAt5": 0.9688,
+      "mrrAt5": 0.9531,
+      "ndcgAt5": 0.9567,
+      "abstentionAccuracy": 0.925,
+      "abstentionThreshold": 0.42,
+      "p50LatencyMs": 2.1,
+      "p95LatencyMs": 2.4,
+      "localCostPer1k": "$0.00 (Local ONNX)",
+      "estCloudApiCostPer1k": "$0.02 (embed) / $0.00 local",
+      "verdict": "pass",
+      "byCategory": [
+        {
+          "category": "exact_code",
+          "count": 12,
+          "recallAt5": 1,
+          "mrrAt5": 1,
+          "ndcgAt5": 1
+        },
+        {
+          "category": "semantic",
+          "count": 12,
+          "recallAt5": 0.9167,
+          "mrrAt5": 0.9167,
+          "ndcgAt5": 0.9167
+        },
+        {
+          "category": "multi_concept",
+          "count": 8,
+          "recallAt5": 1,
+          "mrrAt5": 0.9375,
+          "ndcgAt5": 0.9516
+        }
+      ]
+    },
+    {
+      "id": "variant_a_heading_dense",
+      "label": "Variant A: Heading-Aware + Dense Only",
+      "chunkStrategy": "Markdown heading-aware (115 words, breadcrumb)",
+      "chunkCount": 49,
+      "avgChunkTokens": 85.4,
+      "recallAt5": 1,
+      "mrrAt5": 0.9688,
+      "ndcgAt5": 0.9764,
+      "abstentionAccuracy": 0.95,
+      "abstentionThreshold": 0.42,
+      "p50LatencyMs": 1.9,
+      "p95LatencyMs": 2.5,
+      "localCostPer1k": "$0.00 (Local ONNX)",
+      "estCloudApiCostPer1k": "$0.02 (embed) / $0.00 local",
+      "verdict": "pass",
+      "byCategory": [
+        {
+          "category": "exact_code",
+          "count": 12,
+          "recallAt5": 1,
+          "mrrAt5": 1,
+          "ndcgAt5": 1
+        },
+        {
+          "category": "semantic",
+          "count": 12,
+          "recallAt5": 1,
+          "mrrAt5": 0.9583,
+          "ndcgAt5": 0.9692
+        },
+        {
+          "category": "multi_concept",
+          "count": 8,
+          "recallAt5": 1,
+          "mrrAt5": 0.9375,
+          "ndcgAt5": 0.9516
+        }
+      ]
+    },
+    {
+      "id": "variant_b_hybrid_rrf",
+      "label": "Variant B: Hybrid BM25 + Dense (RRF k=60)",
+      "chunkStrategy": "Heading-aware + Okapi BM25 + MiniLM-L6 RRF",
+      "chunkCount": 49,
+      "avgChunkTokens": 85.4,
+      "recallAt5": 1,
+      "mrrAt5": 0.9688,
+      "ndcgAt5": 0.9789,
+      "abstentionAccuracy": 0.875,
+      "abstentionThreshold": 0.015,
+      "p50LatencyMs": 2.1,
+      "p95LatencyMs": 2.6,
+      "localCostPer1k": "$0.00 (Local ONNX)",
+      "estCloudApiCostPer1k": "$0.02 (embed) / $0.00 local",
+      "verdict": "pass",
+      "byCategory": [
+        {
+          "category": "exact_code",
+          "count": 12,
+          "recallAt5": 1,
+          "mrrAt5": 1,
+          "ndcgAt5": 1
+        },
+        {
+          "category": "semantic",
+          "count": 12,
+          "recallAt5": 1,
+          "mrrAt5": 0.9583,
+          "ndcgAt5": 0.9692
+        },
+        {
+          "category": "multi_concept",
+          "count": 8,
+          "recallAt5": 1,
+          "mrrAt5": 0.9375,
+          "ndcgAt5": 0.9617
+        }
+      ]
+    },
+    {
+      "id": "variant_c_hybrid_rerank",
+      "label": "Variant C: Hybrid RRF + Cross-Encoder Rerank",
+      "chunkStrategy": "Heading-aware + RRF top-12 + MS-MARCO Cross-Encoder",
+      "chunkCount": 49,
+      "avgChunkTokens": 85.4,
+      "recallAt5": 1,
+      "mrrAt5": 0.9792,
+      "ndcgAt5": 0.9759,
+      "abstentionAccuracy": 0.925,
+      "abstentionThreshold": 0.32,
+      "p50LatencyMs": 186.2,
+      "p95LatencyMs": 279.1,
+      "localCostPer1k": "$0.00 (Local ONNX)",
+      "estCloudApiCostPer1k": "$1.02 (API rerank) / $0.00 local",
+      "verdict": "pass",
+      "byCategory": [
+        {
+          "category": "exact_code",
+          "count": 12,
+          "recallAt5": 1,
+          "mrrAt5": 1,
+          "ndcgAt5": 1
+        },
+        {
+          "category": "semantic",
+          "count": 12,
+          "recallAt5": 1,
+          "mrrAt5": 0.9444,
+          "ndcgAt5": 0.9583
+        },
+        {
+          "category": "multi_concept",
+          "count": 8,
+          "recallAt5": 1,
+          "mrrAt5": 1,
+          "ndcgAt5": 0.9659
+        }
+      ]
+    }
+  ],
+  "featuredTrace": {
+    "queryId": "Q-01",
+    "query": "Why does invoice.paid webhook return ERR_WEBHOOK_422 on retry?",
+    "expectedDocIds": [
+      "doc-02-webhook-invoice-422"
+    ],
+    "pipeline": "hybrid_rrf_cross_encoder_v1",
+    "timingsMs": {
+      "bm25": 0.06,
+      "denseEmbedAndSearch": 4.05,
+      "rrfMerge": 0.14,
+      "crossEncoderRerank": 695.41,
+      "total": 699.7
+    },
+    "candidateCounts": {
+      "bm25TopK": 12,
+      "denseTopK": 12,
+      "rrfMerged": 12,
+      "rerankedSelected": 4
+    },
+    "abstained": false,
+    "abstentionThreshold": 0.32,
+    "hitExpectedDoc": true,
+    "topChunks": [
+      {
+        "chunkId": "chk_004",
+        "docId": "doc-02-webhook-invoice-422",
+        "section": "Troubleshooting HTTP 422 on invoice.paid Webhooks > Root Cause of ERR_WEBHOOK_422",
+        "bm25Rank": 1,
+        "denseRank": 1,
+        "rrfScore": 0.0328,
+        "rerankScore": 0.999,
+        "excerpt": "[Troubleshooting HTTP 422 on invoice.paid Webhooks > Root Cause of ERR_WEBHOOK_422] When an `invoice.paid` webhook retry returns HTTP `422 Unprocessab..."
+      },
+      {
+        "chunkId": "chk_005",
+        "docId": "doc-02-webhook-invoice-422",
+        "section": "Troubleshooting HTTP 422 on invoice.paid Webhooks > Mitigation & Version Pinning",
+        "bm25Rank": 3,
+        "denseRank": 3,
+        "rrfScore": 0.0317,
+        "rerankScore": 0.9482,
+        "excerpt": "[Troubleshooting HTTP 422 on invoice.paid Webhooks > Mitigation & Version Pinning] To resolve schema drift without breaking production billing handler..."
+      },
+      {
+        "chunkId": "chk_003",
+        "docId": "doc-01-webhook-delivery",
+        "section": "Webhook Delivery & HMAC Signature Verification > Delivery Timeouts & Retry Backoff",
+        "bm25Rank": 4,
+        "denseRank": 2,
+        "rrfScore": 0.0318,
+        "rerankScore": 0.8395,
+        "excerpt": "[Webhook Delivery & HMAC Signature Verification > Delivery Timeouts & Retry Backoff] Receiver endpoints must return an HTTP `2xx` status code within `..."
+      },
+      {
+        "chunkId": "chk_047",
+        "docId": "doc-20-incident-postmortem-queue",
+        "section": "Post-Mortem INC-2026-0814: Webhook Retry Queue Stall > Incident Summary",
+        "bm25Rank": 2,
+        "denseRank": 4,
+        "rrfScore": 0.0318,
+        "rerankScore": 0.6886,
+        "excerpt": "[Post-Mortem INC-2026-0814: Webhook Retry Queue Stall > Incident Summary] On August 14, 2026 (`INC-2026-0814`), outbound webhook delivery latency spik..."
+      }
+    ]
+  },
+  "oodTrace": {
+    "queryId": "Q-36",
+    "query": "How do I configure Stripe Radar machine learning chargeback rules for European SEPA mandates?",
+    "expectedDocIds": [],
+    "pipeline": "hybrid_rrf_cross_encoder_v1",
+    "timingsMs": {
+      "bm25": 0.05,
+      "denseEmbedAndSearch": 9.81,
+      "rrfMerge": 0.05,
+      "crossEncoderRerank": 481.71,
+      "total": 491.6
+    },
+    "candidateCounts": {
+      "bm25TopK": 8,
+      "denseTopK": 12,
+      "rrfMerged": 12,
+      "rerankedSelected": 0
+    },
+    "abstained": true,
+    "abstentionThreshold": 0.32,
+    "hitExpectedDoc": true,
+    "topChunks": [
+      {
+        "chunkId": "chk_028",
+        "docId": "doc-11-llm-eval-gates",
+        "section": "LLM Evaluation Gates & Judge Calibration in CI > Automated Release Gate Rules",
+        "bm25Rank": 5,
+        "denseRank": 9,
+        "rrfScore": 0.0299,
+        "rerankScore": 0,
+        "excerpt": "[LLM Evaluation Gates & Judge Calibration in CI > Automated Release Gate Rules] Run `npm run eval:gate` on every pull request touching prompts, retrie..."
+      },
+      {
+        "chunkId": "chk_039",
+        "docId": "doc-16-observability-otel",
+        "section": "OpenTelemetry Instrumentation for LLM & RAG Pipelines > PII Redaction Before Span Export",
+        "bm25Rank": null,
+        "denseRank": 6,
+        "rrfScore": 0.0152,
+        "rerankScore": 0,
+        "excerpt": "[OpenTelemetry Instrumentation for LLM & RAG Pipelines > PII Redaction Before Span Export] Raw user prompts and retrieved enterprise documents must ne..."
+      },
+      {
+        "chunkId": "chk_043",
+        "docId": "doc-18-cloudflare-astro-deploy",
+        "section": "Deploying Astro 5 Sites on Cloudflare Pages > Static Build & Immutable Asset Caching",
+        "bm25Rank": 2,
+        "denseRank": null,
+        "rrfScore": 0.0161,
+        "rerankScore": 0,
+        "excerpt": "[Deploying Astro 5 Sites on Cloudflare Pages > Static Build & Immutable Asset Caching] Zavgrid web properties (`studio.zavgrid.com` and `labs.zavgrid...."
+      }
+    ]
+  }
+}

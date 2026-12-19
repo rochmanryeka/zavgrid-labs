@@ -1,0 +1,39 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  locale="en"
+  routeKey="home"
+  title="404 — Page Not Found | Zavgrid Labs"
+  description="The requested experiment or page could not be found on Zavgrid Labs."
+  noindex={true}
+>
+  <section class="py-24">
+    <div class="mx-auto max-w-[560px] px-5 text-center">
+      <div class="inline-flex rounded-[8px] border border-[#E2E7EE] bg-white px-3 py-1 font-mono text-xs font-bold text-[#007F99]">
+        ERR 404
+      </div>
+      <h1 class="mt-4 text-3xl font-bold text-[#111315]">
+        Route not found
+      </h1>
+      <p class="mt-2.5 text-sm leading-relaxed text-[#525B66]">
+        The experiment, note, or workbench path you requested does not exist on <span class="font-mono">labs.zavgrid.com</span>.
+      </p>
+      <div class="mt-6 flex items-center justify-center gap-3">
+        <a
+          href="/"
+          class="inline-flex h-10 items-center rounded-[8px] bg-[#007F99] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#006378]"
+        >
+          Back to Labs Home
+        </a>
+        <a
+          href="/experiments"
+          class="inline-flex h-10 items-center rounded-[8px] border border-[#C7D0DC] bg-white px-5 text-sm font-semibold text-[#111315] transition-colors hover:border-[#111315]"
+        >
+          Browse Experiments
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

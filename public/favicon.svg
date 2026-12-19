@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none">
+  <!-- Canvas Off-White Rounded-Square Badge for high legibility on both light & dark browser tabs -->
+  <rect x="4" y="4" width="232" height="232" rx="52" fill="#F6F8FA" stroke="#E2E7EE" stroke-width="8"/>
+
+  <!-- Official Zavgrid Labs 3x3 Grid Modular Z Monogram (Quantum Cyan #007F99) -->
+  <g transform="translate(24, 24) scale(0.8)">
+    <!-- Horizontal connectors (top & bottom rows) -->
+    <line x1="52" y1="52" x2="188" y2="52" stroke="#111315" stroke-width="12" stroke-linecap="round"/>
+    <line x1="52" y1="188" x2="188" y2="188" stroke="#111315" stroke-width="12" stroke-linecap="round"/>
+    <!-- Diagonal connector: bottom-left to center -->
+    <line x1="52" y1="188" x2="120" y2="120" stroke="#111315" stroke-width="12" stroke-linecap="round"/>
+    <!-- Diagonal connector: center to top-right (Zavgrid Labs Quantum Cyan) -->
+    <line x1="120" y1="120" x2="188" y2="52" stroke="#007F99" stroke-width="12" stroke-linecap="round"/>
+
+    <!-- Base blocks (Ink Charcoal #111315) -->
+    <rect x="25" y="25" width="54" height="54" rx="11" fill="#111315"/>
+    <rect x="93" y="25" width="54" height="54" rx="11" fill="#111315"/>
+    <rect x="25" y="161" width="54" height="54" rx="11" fill="#111315"/>
+    <rect x="93" y="161" width="54" height="54" rx="11" fill="#111315"/>
+    <rect x="161" y="161" width="54" height="54" rx="11" fill="#111315"/>
+
+    <!-- Accent blocks (center & top-right — Quantum Cyan #007F99) -->
+    <rect x="93" y="93" width="54" height="54" rx="11" fill="#007F99"/>
+    <rect x="161" y="25" width="54" height="54" rx="11" fill="#007F99"/>
+  </g>
+</svg>

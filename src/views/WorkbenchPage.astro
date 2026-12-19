@@ -1,0 +1,41 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ModularHeaderBg from '@/components/shared/ModularHeaderBg.astro';
+import { LabWorkbench } from '@/components/workbench/LabWorkbench';
+import { getCopy } from '@/i18n/content';
+import type { Locale } from '@/i18n/types';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+---
+
+<BaseLayout locale={locale} routeKey="workbench">
+  <section class="relative overflow-hidden border-b border-[#E2E7EE] py-10 sm:py-12">
+    <ModularHeaderBg />
+    <div class="relative z-10 mx-auto max-w-[1160px] px-5 sm:px-8">
+      <span class="inline-flex items-center rounded-[8px] border border-[#A3DCE8] bg-[#E6F5F8] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#007F99]">
+        {copy.workbenchPage.eyebrow}
+      </span>
+      <h1 class="mt-4 max-w-2xl text-[28px] sm:text-[36px] font-bold leading-tight text-[#111315]">
+        {copy.workbenchPage.title}
+      </h1>
+      <p class="mt-2.5 max-w-2xl text-[14.5px] leading-relaxed text-[#525B66]">
+        {copy.workbenchPage.subtitle}
+      </p>
+      <p class="mt-3 inline-flex items-center gap-2 rounded-[8px] border border-[#E2E7EE] bg-white px-3 py-1.5 font-mono text-[11px] text-[#525B66]">
+        <span class="h-2 w-2 rounded-[2px] bg-[#0F7B55]" aria-hidden="true" />
+        <span>{copy.workbenchPage.localNote}</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="py-8 sm:py-10">
+    <div class="mx-auto max-w-[1160px] px-5 sm:px-8">
+      <LabWorkbench client:load locale={locale} />
+    </div>
+  </section>
+</BaseLayout>

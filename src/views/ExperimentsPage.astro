@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ModularHeaderBg from '@/components/shared/ModularHeaderBg.astro';
+import { ExperimentsCatalog } from '@/components/experiments/ExperimentsCatalog';
+import { getCopy } from '@/i18n/content';
+import type { Locale } from '@/i18n/types';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+---
+
+<BaseLayout locale={locale} routeKey="experiments">
+  <section class="relative overflow-hidden border-b border-[#E2E7EE] py-12 sm:py-14">
+    <ModularHeaderBg />
+    <div class="relative z-10 mx-auto max-w-[1160px] px-5 sm:px-8">
+      <span class="inline-flex items-center rounded-[8px] border border-[#A3DCE8] bg-[#E6F5F8] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#007F99]">
+        {copy.experimentsPage.eyebrow}
+      </span>
+      <h1 class="mt-4 max-w-2xl text-[30px] sm:text-[38px] font-bold leading-tight text-[#111315]">
+        {copy.experimentsPage.title}
+      </h1>
+      <p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#525B66]">
+        {copy.experimentsPage.subtitle}
+      </p>
+    </div>
+  </section>
+
+  <section class="py-10 sm:py-12">
+    <div class="mx-auto max-w-[1160px] px-5 sm:px-8">
+      <ExperimentsCatalog client:load locale={locale} copy={copy} />
+    </div>
+  </section>
+</BaseLayout>

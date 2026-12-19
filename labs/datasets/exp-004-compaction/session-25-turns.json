@@ -1,0 +1,202 @@
+{
+  "sessionId": "zav-agent-session-20261219-25t",
+  "systemPrefix": "You are Zavgrid Applied AI Production Engineer. Enforce strict Zod schemas on all tool boundaries, never store Indonesian Rupiah (IDR) in floating-point columns, maintain Grid Modular 3x3 design discipline with division=software-house and Electric Cobalt accent=#0066E0, and cite exact chunk IDs or abstain when evidence falls below calibrated thresholds. Always preserve pinned constraints, error codes, incident IDs, and SLO budgets across multi-turn sessions without silent drift. Never expose secret keys (whsec_, zav_live_) in telemetry spans or external responses.",
+  "toolSchemasPrefix": "{\"tools\":[{\"name\":\"query_invoices\",\"mutating\":false,\"params\":{\"status\":\"enum(overdue,paid,open,disputed)\",\"min_days_overdue\":\"int(0..365)\",\"customer_id\":\"regex(^CUST-\\\\d{3}$)\",\"limit\":\"int(1..100)\"}},{\"name\":\"get_customer_account\",\"mutating\":false,\"params\":{\"customer_id\":\"regex(^CUST-\\\\d{3}$)\"}},{\"name\":\"check_webhook_deliveries\",\"mutating\":false,\"params\":{\"invoice_ids\":\"string[]\"}},{\"name\":\"run_rag_retrieval\",\"mutating\":false,\"params\":{\"query\":\"string\",\"mode\":\"enum(bm25,dense,hybrid_rrf,hybrid_rerank)\",\"top_k\":\"int(1..20)\"}},{\"name\":\"draft_escalation_report\",\"mutating\":false,\"params\":{\"customer_id\":\"string\",\"severity\":\"enum(low,medium,high,critical)\",\"invoice_ids\":\"string[]\",\"total_overdue_idr\":\"int\",\"summary\":\"string\"}},{\"name\":\"issue_credit_note\",\"mutating\":true,\"params\":{\"customer_id\":\"string\",\"amount_idr\":\"int\",\"reason\":\"string\",\"approval_token\":\"string\"}}]}",
+  "turns": [
+    {
+      "turn": 1,
+      "role": "user",
+      "complexity": "complex",
+      "content": "Start a production audit of our billing + RAG integration. Pinned invariants for this entire session: use division=software-house, accent=#0066E0, end-to-end retrieval SLO max_p95_ms=650, and abstain_floor=0.32. Also verify our PostgreSQL migration lock_timeout=3s policy.",
+      "plantedFacts": [
+        { "key": "division", "value": "software-house", "sourceTurn": 1 },
+        { "key": "accent_hex", "value": "#0066E0", "sourceTurn": 1 },
+        { "key": "max_p95_ms", "value": "650", "sourceTurn": 1 },
+        { "key": "abstain_floor", "value": "0.32", "sourceTurn": 1 },
+        { "key": "lock_timeout", "value": "3s", "sourceTurn": 1 }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "tool",
+      "complexity": "simple",
+      "content": "TOOL_OUTPUT(run_rag_retrieval): retrieved 12 candidate chunks across doc-01-webhook-delivery, doc-02-webhook-invoice-422, doc-06-pgvector-hnsw-tuning, doc-14-billing-tax-indonesia, and doc-20-incident-postmortem-queue. Raw payloads: [chk_004] When an invoice.paid webhook retry returns HTTP 422 (ERR_WEBHOOK_422), it is caused by strict Zod schemas rejecting tax_breakdown_idr introduced in api_version=2026-04 or duplicate Idempotency-Key collisions. [chk_005] Pin header X-Zavgrid-Api-Version: 2025-11 or allow optional tax_breakdown_idr. [chk_014] Use vector_cosine_ops with m=16, ef_construction=128, and SET LOCAL hnsw.ef_search=80. [chk_033] Store IDR amounts as 64-bit BIGINT whole Rupiah with ppn_rate=0.11.",
+      "plantedFacts": [
+        { "key": "webhook_error_code", "value": "ERR_WEBHOOK_422", "sourceTurn": 2 },
+        { "key": "api_version", "value": "2026-04", "sourceTurn": 2 },
+        { "key": "ppn_rate", "value": "0.11", "sourceTurn": 2 }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "assistant",
+      "complexity": "simple",
+      "content": "Recorded pinned invariants (division=software-house, accent=#0066E0, max_p95_ms=650, abstain_floor=0.32, lock_timeout=3s) and confirmed ERR_WEBHOOK_422 links to api_version=2026-04 tax_breakdown_idr with standard ppn_rate=0.11.",
+      "plantedFacts": []
+    },
+    {
+      "turn": 4,
+      "role": "user",
+      "complexity": "simple",
+      "content": "Check server-side idempotency TTL and webhook replay window from our docs.",
+      "plantedFacts": []
+    },
+    {
+      "turn": 5,
+      "role": "tool",
+      "complexity": "simple",
+      "content": "TOOL_OUTPUT(run_rag_retrieval): [chk_002] Webhook receivers must reject X-Zavgrid-Timestamp older than replay_window=300s (5 minutes) to prevent replay attacks, verified with HMAC-SHA256 constant-time comparison via crypto.timingSafeEqual. [chk_011] Server-side idempotency_keys table stores SHA-256 request fingerprints with idempotency_ttl=24h; mismatched reuse returns ERR_IDEMPOTENCY_409 while concurrent in-flight duplicates return ERR_LOCK_423. Additional debug trace metadata: bm25_candidates=12, dense_candidates=12, rrf_merged=12, reranked_selected=4, cpu_time_ms=268.4, memory_rss_mb=312.8, cache_dir=.labs-cache/hf.",
+      "plantedFacts": [
+        { "key": "replay_window", "value": "300s", "sourceTurn": 5 },
+        { "key": "idempotency_ttl", "value": "24h", "sourceTurn": 5 }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "assistant",
+      "complexity": "simple",
+      "content": "Confirmed webhook replay_window=300s and server-side idempotency_ttl=24h with ERR_IDEMPOTENCY_409 / ERR_LOCK_423 distinction.",
+      "plantedFacts": []
+    },
+    {
+      "turn": 7,
+      "role": "user",
+      "complexity": "complex",
+      "content": "Pull the post-mortem for the BullMQ webhook retry queue stall and list the exact incident ID and partial index created.",
+      "plantedFacts": []
+    },
+    {
+      "turn": 8,
+      "role": "tool",
+      "complexity": "simple",
+      "content": "TOOL_OUTPUT(run_rag_retrieval): [chk_047] Post-Mortem INC-2026-0814: On August 14, 2026, outbound webhook delivery latency spiked from 420ms to 18 minutes for 27 minutes across ap-southeast-1. 14,200 invoice.paid events delayed, zero lost. [chk_048] Root cause: PostgreSQL abandoned single-column status index after 4.8M rows and ran a 9.4s sequential scan per BullMQ poll. Remediation: CREATE INDEX CONCURRENTLY idx_webhook_retry_due ON webhook_deliveries (next_retry_at) WHERE status = 'retry_scheduled'. DLQ replay command: scripts/replay-dlq.ts --batch-size=250. Raw log excerpt repeated across 4 worker shards with identical query plan Seq Scan on webhook_deliveries cost=0.00..189420.50 rows=4821044 width=16.",
+      "plantedFacts": [
+        { "key": "incident_id", "value": "INC-2026-0814", "sourceTurn": 8 },
+        { "key": "remediation_index", "value": "idx_webhook_retry_due", "sourceTurn": 8 }
+      ]
+    },
+    {
+      "turn": 9,
+      "role": "assistant",
+      "complexity": "complex",
+      "content": "Incident INC-2026-0814 was resolved online using CREATE INDEX CONCURRENTLY idx_webhook_retry_due with lock_timeout=3s to avoid blocking live writes.",
+      "plantedFacts": []
+    },
+    {
+      "turn": 10,
+      "role": "user",
+      "complexity": "simple",
+      "content": "Query all overdue invoices > 30 days across all enterprise and growth customers.",
+      "plantedFacts": []
+    },
+    {
+      "turn": 11,
+      "role": "tool",
+      "complexity": "simple",
+      "content": "TOOL_OUTPUT(query_invoices): {\"rows\":6,\"invoices\":[{\"id\":\"INV-2026-001\",\"customerId\":\"CUST-101\",\"status\":\"overdue\",\"daysOverdue\":47,\"amountIdr\":48500000,\"ppnIdr\":5335000,\"dueDate\":\"2026-11-02\"},{\"id\":\"INV-2026-003\",\"customerId\":\"CUST-102\",\"status\":\"overdue\",\"daysOverdue\":36,\"amountIdr\":14800000,\"ppnIdr\":1628000,\"dueDate\":\"2026-11-13\"},{\"id\":\"INV-2026-005\",\"customerId\":\"CUST-103\",\"status\":\"overdue\",\"daysOverdue\":62,\"amountIdr\":39200000,\"ppnIdr\":4312000,\"dueDate\":\"2026-10-18\"},{\"id\":\"INV-2026-006\",\"customerId\":\"CUST-104\",\"status\":\"overdue\",\"daysOverdue\":33,\"amountIdr\":6400000,\"ppnIdr\":704000,\"dueDate\":\"2026-11-16\"},{\"id\":\"INV-2026-007\",\"customerId\":\"CUST-105\",\"status\":\"overdue\",\"daysOverdue\":54,\"amountIdr\":84000000,\"ppnIdr\":9240000,\"dueDate\":\"2026-10-26\"},{\"id\":\"INV-2026-009\",\"customerId\":\"CUST-106\",\"status\":\"overdue\",\"daysOverdue\":41,\"amountIdr\":19500000,\"ppnIdr\":2145000,\"dueDate\":\"2026-11-08\"}]}",
+      "plantedFacts": [
+        { "key": "priority_customer", "value": "CUST-106", "sourceTurn": 11 }
+      ]
+    },
+    {
+      "turn": 12,
+      "role": "assistant",
+      "complexity": "simple",
+      "content": "Retrieved 6 overdue invoices > 30 days spanning CUST-101 through CUST-106. Ready to inspect webhook health and individual account records.",
+      "plantedFacts": []
+    },
+    {
+      "turn": 13,
+      "role": "user",
+      "complexity": "simple",
+      "content": "Inspect account details for CUST-106 and check webhook delivery status for INV-2026-001 and INV-2026-004.",
+      "plantedFacts": []
+    },
+    {
+      "turn": 14,
+      "role": "tool",
+      "complexity": "simple",
+      "content": "TOOL_OUTPUT(get_customer_account + check_webhook_deliveries): {\"customer\":{\"id\":\"CUST-106\",\"name\":\"PT Bintang Finansial Cloud\",\"tier\":\"growth\",\"npwp\":\"06.112.839.4-052.000\",\"billingEmail\":\"ap@bintangcloud.id\",\"accountOwner\":\"sari@zavgrid.com\",\"creditLimitIdr\":90000000},\"deliveries\":[{\"deliveryId\":\"wh_del_901\",\"invoiceId\":\"INV-2026-004\",\"event\":\"invoice.paid\",\"httpStatus\":422,\"errorCode\":\"ERR_WEBHOOK_422\",\"attempts\":3,\"dlq\":false},{\"deliveryId\":\"wh_del_902\",\"invoiceId\":\"INV-2026-001\",\"event\":\"invoice.overdue\",\"httpStatus\":504,\"errorCode\":\"ERR_WEBHOOK_504\",\"attempts\":5,\"dlq\":true}]}",
+      "plantedFacts": []
+    },
+    {
+      "turn": 15,
+      "role": "assistant",
+      "complexity": "complex",
+      "content": "CUST-106 (PT Bintang Finansial Cloud, owner sari@zavgrid.com) is growth tier with 90M IDR credit limit. Webhook wh_del_901 hit ERR_WEBHOOK_422 on INV-2026-004, and wh_del_902 entered DLQ after 5 HTTP 504 attempts on INV-2026-001.",
+      "plantedFacts": []
+    },
+    {
+      "turn": 16,
+      "role": "user",
+      "complexity": "simple",
+      "content": "Check our judge calibration threshold from EXP-003 before we wire CI evals.",
+      "plantedFacts": []
+    },
+    {
+      "turn": 17,
+      "role": "tool",
+      "complexity": "simple",
+      "content": "TOOL_OUTPUT(run_rag_retrieval): [chk_027] Calibrate LLM-as-a-Judge prompts against at least 30 human-labeled outputs using Cohen's Kappa and only promote a judge to CI once it reaches min_judge_kappa=0.78. [chk_028] Fail CI automatically when grounded faithfulness drops more than 1.5% below baseline or Recall@5 falls below 90%. Debug telemetry dump: calibration_set_sha256=9d2e80f00a306998, cosine_kappa=0.502, hybrid_nli_kappa=1.000, candidate_pass_rate=0.9583, frontier_p95_ms=1690, frontier_cost_1k=$3.49.",
+      "plantedFacts": [
+        { "key": "min_judge_kappa", "value": "0.78", "sourceTurn": 17 }
+      ]
+    },
+    {
+      "turn": 18,
+      "role": "assistant",
+      "complexity": "simple",
+      "content": "Confirmed min_judge_kappa=0.78 against 30 human labels; calibrated Hybrid DeBERTa-v3 NLI passed at kappa=1.000 while cosine-only failed at kappa=0.502.",
+      "plantedFacts": []
+    },
+    {
+      "turn": 19,
+      "role": "user",
+      "complexity": "complex",
+      "content": "Verify OpenTelemetry PII redaction and indirect prompt injection guardrails for RAG outputs.",
+      "plantedFacts": []
+    },
+    {
+      "turn": 20,
+      "role": "tool",
+      "complexity": "simple",
+      "content": "TOOL_OUTPUT(run_rag_retrieval): [chk_039] OTel span processor deterministically scrubs emails, Indonesian NIK/NPWP numbers, zav_live_* API keys, and bearer tokens before OTLP export. [chk_046] Wrap retrieved passages in <retrieved_context untrusted=\"true\"> XML delimiters, disable mutating tools during untrusted Q&A, and enforce output policy scanner ERR_POLICY_EXFIL_BLOCKED to stop whsec_ or zav_live_ leaks. Full policy telemetry log: rules_loaded=14, regex_compile_ms=0.8, scan_p99_ms=1.2.",
+      "plantedFacts": []
+    },
+    {
+      "turn": 21,
+      "role": "assistant",
+      "complexity": "complex",
+      "content": "Confirmed OTel PII scrubbing and indirect prompt injection defense with untrusted XML delimiters + ERR_POLICY_EXFIL_BLOCKED.",
+      "plantedFacts": []
+    },
+    {
+      "turn": 22,
+      "role": "user",
+      "complexity": "simple",
+      "content": "Verify Cloudflare Pages cache headers for Astro 5 static builds.",
+      "plantedFacts": []
+    },
+    {
+      "turn": 23,
+      "role": "tool",
+      "complexity": "simple",
+      "content": "TOOL_OUTPUT(run_rag_retrieval): [chk_043] Configure public/_headers so /_astro/* hashed bundles use Cache-Control: public, max-age=31536000, immutable while HTML pages use Cache-Control: public, max-age=0, must-revalidate. Enforce X-Content-Type-Options: nosniff, Referrer-Policy: strict-origin-when-cross-origin, and X-Frame-Options: DENY.",
+      "plantedFacts": []
+    },
+    {
+      "turn": 24,
+      "role": "assistant",
+      "complexity": "simple",
+      "content": "Verified Cloudflare Pages immutable caching for /_astro/* and must-revalidate for HTML routes.",
+      "plantedFacts": []
+    },
+    {
+      "turn": 25,
+      "role": "user",
+      "complexity": "complex",
+      "content": "Final synthesis: produce the complete executive handoff checklist verifying ALL 14 pinned constraints, error codes, incident ID, index name, TTLs, PPN rate, judge kappa threshold, and target customer from turns 1-24.",
+      "plantedFacts": []
+    }
+  ]
+}

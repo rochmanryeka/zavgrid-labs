@@ -1,0 +1,91 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ModularHeaderBg from '@/components/shared/ModularHeaderBg.astro';
+import { LAB_NOTES } from '@/data/notes';
+import { getCopy } from '@/i18n/content';
+import type { Locale } from '@/i18n/types';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+---
+
+<BaseLayout locale={locale} routeKey="notes">
+  <section class="relative overflow-hidden border-b border-[#E2E7EE] py-12 sm:py-14">
+    <ModularHeaderBg />
+    <div class="relative z-10 mx-auto max-w-[920px] px-5 sm:px-8">
+      <span class="inline-flex items-center rounded-[8px] border border-[#A3DCE8] bg-[#E6F5F8] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#007F99]">
+        {copy.notesPage.eyebrow}
+      </span>
+      <h1 class="mt-4 text-[30px] sm:text-[38px] font-bold leading-tight text-[#111315]">
+        {copy.notesPage.title}
+      </h1>
+      <p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#525B66]">
+        {copy.notesPage.subtitle}
+      </p>
+    </div>
+  </section>
+
+  <!-- Read Surface Mode: disciplined 65ch optimal measure -->
+  <section class="py-10 sm:py-12">
+    <div class="mx-auto max-w-[920px] space-y-8 px-5 sm:px-8">
+      {LAB_NOTES.map((note) => (
+        <article
+          id={note.slug}
+          class="zav-card rounded-[12px] p-6 sm:p-8"
+        >
+          <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-[#525B66]">
+            <span class="rounded-[6px] border border-[#E2E7EE] bg-[#F6F8FA] px-2 py-0.5 font-semibold text-[#111315]">
+              {note.id}
+            </span>
+            <span class="rounded-[6px] border border-[#A3DCE8] bg-[#E6F5F8] px-2 py-0.5 font-semibold text-[#007F99]">
+              {copy.tracks[note.track].short}
+            </span>
+            <span>· {note.date} · {note.readTime}</span>
+          </div>
+
+          <h2 class="mt-3.5 text-[22px] sm:text-[24px] font-bold leading-snug text-[#111315]">
+            {note.title[locale]}
+          </h2>
+
+          <p class="mt-2.5 max-w-[68ch] text-[15px] leading-[1.7] text-[#525B66]">
+            {note.summary[locale]}
+          </p>
+
+          <div class="mt-5 rounded-[10px] border border-[#E2E7EE] bg-[#F6F8FA] p-4">
+            <div class="font-mono text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#007F99]">
+              {copy.notesPage.takeawaysHeading}
+            </div>
+            <ul class="mt-2 space-y-1.5 text-sm leading-relaxed text-[#2D333B]">
+              {note.takeaways.map((t) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-[2px] bg-[#111315]" aria-hidden="true" />
+                  <span>{t[locale]}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="mt-6 space-y-5">
+            {note.sections.map((sec) => (
+              <div class="space-y-2.5">
+                <h3 class="text-[16px] font-bold text-[#111315]">
+                  {sec.heading[locale]}
+                </h3>
+                <p class="max-w-[68ch] text-[14.5px] leading-[1.75] text-[#2D333B]">
+                  {sec.body[locale]}
+                </p>
+                {sec.code && (
+                  <pre class="mt-3 overflow-x-auto rounded-[10px] bg-[#111315] p-4 font-mono text-[12px] leading-relaxed text-[#E2E7EE]"><code>{sec.code}</code></pre>
+                )}
+              </div>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

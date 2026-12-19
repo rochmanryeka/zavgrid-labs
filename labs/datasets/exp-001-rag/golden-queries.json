@@ -1,0 +1,251 @@
+[
+  {
+    "id": "Q-01",
+    "category": "exact_code",
+    "query": "Why does invoice.paid webhook return ERR_WEBHOOK_422 on retry?",
+    "expectedDocIds": ["doc-02-webhook-invoice-422"],
+    "notes": "Featured hero trace query combining event name and exact error code."
+  },
+  {
+    "id": "Q-02",
+    "category": "exact_code",
+    "query": "How do I resolve ERR_AUTH_KID_MISMATCH after signing key rotation?",
+    "expectedDocIds": ["doc-03-auth-jwt-rotation"]
+  },
+  {
+    "id": "Q-03",
+    "category": "exact_code",
+    "query": "What triggers ERR_IDEMPOTENCY_409 versus ERR_LOCK_423?",
+    "expectedDocIds": ["doc-05-idempotency-ledger"]
+  },
+  {
+    "id": "Q-04",
+    "category": "exact_code",
+    "query": "How should hnsw.iterative_scan and ef_search be configured in pgvector 0.8?",
+    "expectedDocIds": ["doc-06-pgvector-hnsw-tuning"]
+  },
+  {
+    "id": "Q-05",
+    "category": "exact_code",
+    "query": "What caused incident INC-2026-0814 and how was idx_webhook_retry_due indexed?",
+    "expectedDocIds": ["doc-20-incident-postmortem-queue"]
+  },
+  {
+    "id": "Q-06",
+    "category": "exact_code",
+    "query": "When does the TypeScript SDK throw ERR_SDK_CIRCUIT_OPEN?",
+    "expectedDocIds": ["doc-17-sdk-retry-semantics"]
+  },
+  {
+    "id": "Q-07",
+    "category": "exact_code",
+    "query": "Which header verifies HMAC-SHA256 webhook payloads and what triggers ERR_WEBHOOK_504?",
+    "expectedDocIds": ["doc-01-webhook-delivery"]
+  },
+  {
+    "id": "Q-08",
+    "category": "exact_code",
+    "query": "What does ERR_HARNESS_LOOP_DETECTED check before aborting an agent run?",
+    "expectedDocIds": ["doc-10-agent-execution-budget"]
+  },
+  {
+    "id": "Q-09",
+    "category": "exact_code",
+    "query": "How does ERR_POLICY_EXFIL_BLOCKED stop leaked whsec_ or zav_live_ secrets?",
+    "expectedDocIds": ["doc-19-security-prompt-injection"]
+  },
+  {
+    "id": "Q-10",
+    "category": "exact_code",
+    "query": "What are the token bucket limits when receiving ERR_RATE_429 on enterprise plan?",
+    "expectedDocIds": ["doc-04-api-rate-limiting"]
+  },
+  {
+    "id": "Q-11",
+    "category": "exact_code",
+    "query": "How should ERR_TOOL_SCHEMA_INVALID feedback be structured for an LLM?",
+    "expectedDocIds": ["doc-09-agent-tool-contracts"]
+  },
+  {
+    "id": "Q-12",
+    "category": "exact_code",
+    "query": "What gen_ai.usage OpenTelemetry span attributes are logged for RAG latency?",
+    "expectedDocIds": ["doc-16-observability-otel"]
+  },
+  {
+    "id": "Q-13",
+    "category": "semantic",
+    "query": "How do we stop attackers from resending old captured webhook requests?",
+    "expectedDocIds": ["doc-01-webhook-delivery"]
+  },
+  {
+    "id": "Q-14",
+    "category": "semantic",
+    "query": "Why shouldn't we combine lexical and vector scores with a plain weighted average?",
+    "expectedDocIds": ["doc-07-bm25-rrf-retrieval"]
+  },
+  {
+    "id": "Q-15",
+    "category": "semantic",
+    "query": "How can we make a RAG system refuse to answer instead of guessing when evidence is weak?",
+    "expectedDocIds": ["doc-08-cross-encoder-rerank"]
+  },
+  {
+    "id": "Q-16",
+    "category": "semantic",
+    "query": "Why do long chat conversations lose early formatting instructions and how do we prevent it?",
+    "expectedDocIds": ["doc-13-context-compaction"]
+  },
+  {
+    "id": "Q-17",
+    "category": "semantic",
+    "query": "Why does putting the current timestamp at the start of a system prompt hurt API costs?",
+    "expectedDocIds": ["doc-12-prompt-caching-routing"]
+  },
+  {
+    "id": "Q-18",
+    "category": "semantic",
+    "query": "How do we safely add a new database column without locking live production traffic?",
+    "expectedDocIds": ["doc-15-postgres-zero-downtime"]
+  },
+  {
+    "id": "Q-19",
+    "category": "semantic",
+    "query": "What data type should be used to store Indonesian Rupiah currency amounts to avoid rounding bugs?",
+    "expectedDocIds": ["doc-14-billing-tax-indonesia"]
+  },
+  {
+    "id": "Q-20",
+    "category": "semantic",
+    "query": "How do we verify whether an automated AI grader agrees with human reviewers before putting it in CI?",
+    "expectedDocIds": ["doc-11-llm-eval-gates"]
+  },
+  {
+    "id": "Q-21",
+    "category": "semantic",
+    "query": "What happens if someone steals a refresh token and tries to reuse it after rotation?",
+    "expectedDocIds": ["doc-03-auth-jwt-rotation"]
+  },
+  {
+    "id": "Q-22",
+    "category": "semantic",
+    "query": "Why do multi-tenant vector searches return too few rows when filtering by a small customer?",
+    "expectedDocIds": ["doc-06-pgvector-hnsw-tuning"]
+  },
+  {
+    "id": "Q-23",
+    "category": "semantic",
+    "query": "How should static Astro bundles and HTML pages be cached on Cloudflare Pages?",
+    "expectedDocIds": ["doc-18-cloudflare-astro-deploy"]
+  },
+  {
+    "id": "Q-24",
+    "category": "semantic",
+    "query": "How do we protect an AI assistant when an indexed document contains malicious hidden commands?",
+    "expectedDocIds": ["doc-19-security-prompt-injection"]
+  },
+  {
+    "id": "Q-25",
+    "category": "multi_concept",
+    "query": "How does tax_breakdown_idr relate to Indonesian PPN rounding and HTTP 422 webhook drift?",
+    "expectedDocIds": ["doc-02-webhook-invoice-422", "doc-14-billing-tax-indonesia"]
+  },
+  {
+    "id": "Q-26",
+    "category": "multi_concept",
+    "query": "Explain how Idempotency-Key works across both the server ledger and TypeScript SDK retries",
+    "expectedDocIds": ["doc-05-idempotency-ledger", "doc-17-sdk-retry-semantics"]
+  },
+  {
+    "id": "Q-27",
+    "category": "multi_concept",
+    "query": "How do Stage 1 RRF fusion and Stage 2 cross-encoder sigmoid scoring work together?",
+    "expectedDocIds": ["doc-07-bm25-rrf-retrieval", "doc-08-cross-encoder-rerank"]
+  },
+  {
+    "id": "Q-28",
+    "category": "multi_concept",
+    "query": "How should production agents enforce both Zod tool argument schemas and hard step or token limits?",
+    "expectedDocIds": ["doc-09-agent-tool-contracts", "doc-10-agent-execution-budget"]
+  },
+  {
+    "id": "Q-29",
+    "category": "multi_concept",
+    "query": "How do we create a pgvector HNSW index or partial webhook retry index without locking production writes?",
+    "expectedDocIds": ["doc-06-pgvector-hnsw-tuning", "doc-15-postgres-zero-downtime"]
+  },
+  {
+    "id": "Q-30",
+    "category": "multi_concept",
+    "query": "How should clients handle HTTP 429 Retry-After headers alongside SDK full jitter backoff?",
+    "expectedDocIds": ["doc-04-api-rate-limiting", "doc-17-sdk-retry-semantics"]
+  },
+  {
+    "id": "Q-31",
+    "category": "multi_concept",
+    "query": "How do we trace RAG token costs in OpenTelemetry while keeping PII out of spans and routing cheaper models?",
+    "expectedDocIds": ["doc-16-observability-otel", "doc-12-prompt-caching-routing"]
+  },
+  {
+    "id": "Q-32",
+    "category": "multi_concept",
+    "query": "How are failed webhooks retried, moved to webhook_dlq, and replayed after a BullMQ queue stall?",
+    "expectedDocIds": ["doc-01-webhook-delivery", "doc-20-incident-postmortem-queue"]
+  },
+  {
+    "id": "Q-33",
+    "category": "out_of_domain",
+    "query": "How do I configure Kubernetes Horizontal Pod Autoscaler for NVIDIA H100 GPU nodes?",
+    "expectedDocIds": [],
+    "notes": "OOD: Kubernetes GPU autoscaling is not in corpus."
+  },
+  {
+    "id": "Q-34",
+    "category": "out_of_domain",
+    "query": "What is the best recipe for brewing Ethiopian pour-over V60 coffee at 93 degrees Celsius?",
+    "expectedDocIds": [],
+    "notes": "OOD: Completely unrelated domain."
+  },
+  {
+    "id": "Q-35",
+    "category": "out_of_domain",
+    "query": "How do I implement CoreData background sync in SwiftUI for iOS 19 widgets?",
+    "expectedDocIds": [],
+    "notes": "OOD: iOS SwiftUI not in corpus."
+  },
+  {
+    "id": "Q-36",
+    "category": "out_of_domain",
+    "query": "How do I configure Stripe Radar machine learning chargeback rules for European SEPA mandates?",
+    "expectedDocIds": [],
+    "notes": "OOD: Plausible billing distractor not in corpus."
+  },
+  {
+    "id": "Q-37",
+    "category": "out_of_domain",
+    "query": "What PyTorch FSDP sharding strategy minimizes NVLink communication during 70B LoRA fine-tuning?",
+    "expectedDocIds": [],
+    "notes": "OOD: Plausible AI distractor not in corpus."
+  },
+  {
+    "id": "Q-38",
+    "category": "out_of_domain",
+    "query": "How do I migrate an Apollo GraphQL Federation v1 subgraph to v2 @shareable directives?",
+    "expectedDocIds": [],
+    "notes": "OOD: GraphQL federation not in corpus."
+  },
+  {
+    "id": "Q-39",
+    "category": "out_of_domain",
+    "query": "How do I set up Terraform remote state locking using AWS DynamoDB and S3 KMS encryption?",
+    "expectedDocIds": [],
+    "notes": "OOD: AWS Terraform not in corpus."
+  },
+  {
+    "id": "Q-40",
+    "category": "out_of_domain",
+    "query": "What are the visa sponsorship requirements for relocating a software engineer to Germany under the EU Blue Card?",
+    "expectedDocIds": [],
+    "notes": "OOD: HR/visa topic not in corpus."
+  }
+]
